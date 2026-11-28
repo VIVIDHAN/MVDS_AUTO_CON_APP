@@ -61,10 +61,7 @@ export const VehiclesScreen: React.FC<VehiclesScreenProps> = ({
 
   const fetchVehicles = useCallback(async () => {
     try {
-      const res = await api.getVehicles({
-        status: selectedStatus === 'ALL' ? undefined : selectedStatus,
-        q: searchQuery
-      });
+      const res = await api.getVehicles();
       if (res.success) {
         setVehicles(res.vehicles);
       }
@@ -74,7 +71,7 @@ export const VehiclesScreen: React.FC<VehiclesScreenProps> = ({
       setLoading(false);
       setRefreshing(false);
     }
-  }, [selectedStatus, searchQuery]);
+  }, []);
 
   useEffect(() => {
     fetchVehicles();
@@ -85,14 +82,49 @@ export const VehiclesScreen: React.FC<VehiclesScreenProps> = ({
     fetchVehicles();
   };
 
-  // Filter by category locally
+  // Comprehensive multi-filter engine for Status, Category, and Search
   const filteredVehicles = vehicles.filter((v) => {
-    if (selectedCategory === 'ALL') return true;
-    const cat = (v.vehicle_type || '').toLowerCase();
-    const sel = selectedCategory.toLowerCase();
-    if (sel.includes('jcb') && (cat.includes('jcb') || cat.includes('earth'))) return true;
-    if (sel.includes('special') && (cat.includes('special') || cat.includes('crane'))) return true;
-    return cat.includes(sel);
+    // 1. Status Filter (All Stock, In Showroom, Sold Deals, Booked)
+    if (selectedStatus !== 'ALL') {
+      if (v.status !== selectedStatus) return false;
+    }
+
+    // 2. Category Filter (Cars, Two Wheelers, Tractors, JCB, etc.)
+    if (selectedCategory !== 'ALL') {
+      const cat = (v.vehicle_type || '').toLowerCase();
+      const sel = selectedCategory.toLowerCase();
+      if (sel.includes('jcb')) {
+        if (!cat.includes('jcb') && !cat.includes('earth')) return false;
+      } else if (sel.includes('special')) {
+        if (!cat.includes('special') && !cat.includes('crane')) return false;
+      } else if (!cat.includes(sel)) {
+        return false;
+      }
+    }
+
+    // 3. Search Query Filter
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase().trim();
+      const name = (v.vehicle_name || '').toLowerCase();
+      const brand = (v.brand || '').toLowerCase();
+      const reg = (v.registration_number || '').toLowerCase();
+      const code = (v.price_code || '').toLowerCase();
+      const seller = (v.seller_name || '').toLowerCase();
+      const buyer = (v.customer_name || '').toLowerCase();
+
+      if (
+        !name.includes(q) &&
+        !brand.includes(q) &&
+        !reg.includes(q) &&
+        !code.includes(q) &&
+        !seller.includes(q) &&
+        !buyer.includes(q)
+      ) {
+        return false;
+      }
+    }
+
+    return true;
   });
 
   const toggleCustomerMode = () => {

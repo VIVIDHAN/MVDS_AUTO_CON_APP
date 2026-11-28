@@ -10,8 +10,15 @@ const authController = {
         return res.status(400).json({ success: false, message: 'Please provide phone number and password.' });
       }
 
-      const cleanPhone = phone.trim();
-      const [rows] = await pool.query('SELECT * FROM users WHERE phone = ?', [cleanPhone]);
+      const rawPhone = String(phone).trim();
+      const digitsOnly = rawPhone.replace(/\D/g, '');
+      const last10 = digitsOnly.slice(-10);
+
+      // Search by exact match, 10-digit match, or digits
+      const [rows] = await pool.query(
+        'SELECT * FROM users WHERE phone = ? OR phone = ? OR phone = ? LIMIT 1',
+        [rawPhone, last10, digitsOnly]
+      );
 
       if (rows.length === 0) {
         return res.status(401).json({ success: false, message: 'User not found with this phone number.' });

@@ -45,6 +45,15 @@ export interface Vehicle {
   bought_price: number | string;
   price_code: string;
   selling_price: number | string | null;
+  commission_amount?: number | string | null;
+  commission_agent_name?: string | null;
+  has_battery?: boolean | number;
+  has_insurance?: boolean | number;
+  has_fc?: boolean | number;
+  has_rc?: boolean | number;
+  rc_image_base64?: string | null;
+  seller_name?: string | null;
+  seller_phone?: string | null;
   date_bought: string;
   date_sold?: string | null;
   status: VehicleStatus;
@@ -54,9 +63,12 @@ export interface Vehicle {
   customer_email?: string | null;
   customer_address?: string | null;
   image_base64?: string | null;
+  images_json?: string | null;
+  images?: string[];
   notes?: string | null;
   created_at?: string;
   updated_at?: string;
+  net_profit?: number | string | null;
   services?: ServiceRecord[];
 }
 
@@ -102,4 +114,25 @@ export interface DashboardStats {
   customers: {
     total_customers: number;
   };
+}
+
+export interface ReportSummary {
+  sold_count: number;
+  total_revenue: number;
+  total_sold_cost: number;
+  total_commissions: number;
+  net_profit: number;
+  bought_count: number;
+  total_capital_invested: number;
+  current_stock_count: number;
+  current_stock_capital: number;
+  current_stock_quoted_value: number;
+}
+
+export interface ReportAnalytics {
+  success: boolean;
+  range: string;
+  summary: ReportSummary;
+  soldVehicles: Vehicle[];
+  boughtVehicles: Vehicle[];
 }

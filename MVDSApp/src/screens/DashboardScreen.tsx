@@ -15,14 +15,14 @@ import { DashboardStats, Vehicle, User } from '../types';
 import { StatCard } from '../components/StatCard';
 import { Base64Image } from '../components/Base64Image';
 import { StatusBadge } from '../components/StatusBadge';
-import { AIGrowthInsights } from '../components/AIGrowthInsights';
+import { SoldVehiclesModal } from '../components/SoldVehiclesModal';
 
 interface DashboardScreenProps {
   user: User | null;
   onNavigateToVehicles: () => void;
   onNavigateToAddVehicle: () => void;
   onNavigateToCustomers: () => void;
-  onNavigateToAi?: () => void;
+  onNavigateToReports?: () => void;
   onNavigateToProfile?: () => void;
   onSelectVehicle: (vehicle: Vehicle) => void;
 }
@@ -32,7 +32,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   onNavigateToVehicles,
   onNavigateToAddVehicle,
   onNavigateToCustomers,
-  onNavigateToAi,
+  onNavigateToReports,
   onNavigateToProfile,
   onSelectVehicle
 }) => {
@@ -40,7 +40,7 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
   const [recentVehicles, setRecentVehicles] = useState<Vehicle[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const [showAiModal, setShowAiModal] = useState(false);
+  const [showSoldModal, setShowSoldModal] = useState(false);
 
   const fetchStats = useCallback(async () => {
     try {
@@ -191,18 +191,16 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
             <Text style={styles.phonePeActionLabel}>Add Client</Text>
           </TouchableOpacity>
 
-          {/* Tile 3: AI Valuation & Margins */}
+          {/* Tile 3: Reports & Financials */}
           <TouchableOpacity
             style={styles.phonePeActionTile}
-            onPress={() => (onNavigateToAi ? onNavigateToAi() : setShowAiModal(true))}
+            onPress={onNavigateToReports}
             activeOpacity={0.7}
           >
             <View style={[styles.phonePeCircleIcon, { backgroundColor: '#EFF6FF', borderWidth: 1, borderColor: colors.primary }]}>
-              <View style={styles.tileAiBox}>
-                <Text style={styles.tileAiText}>AI</Text>
-              </View>
+              <Text style={{ fontSize: 13, fontWeight: '900', color: colors.primary }}>📊</Text>
             </View>
-            <Text style={styles.phonePeActionLabel}>Valuation</Text>
+            <Text style={styles.phonePeActionLabel}>Reports</Text>
           </TouchableOpacity>
 
           {/* Tile 4: Showroom (All 10 Categories) */}
@@ -219,26 +217,26 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         </View>
       </View>
 
-      {/* Showroom Intelligence Hero Banner */}
+      {/* Showroom Financial Reports & Ledger Banner */}
       <TouchableOpacity
         style={styles.aiHeroBanner}
-        onPress={() => (onNavigateToAi ? onNavigateToAi() : setShowAiModal(true))}
+        onPress={onNavigateToReports}
         activeOpacity={0.85}
       >
         <View style={styles.aiHeroTopRow}>
           <View style={styles.aiHeroBadge}>
-            <Text style={styles.aiHeroBadgeText}>SHOWROOM INTELLIGENCE</Text>
+            <Text style={styles.aiHeroBadgeText}>SHOWROOM FINANCIAL REPORTS</Text>
           </View>
-          <Text style={styles.aiHeroKeysText}>MV-Cipher & Margin</Text>
+          <Text style={styles.aiHeroKeysText}>Profit & Commissions</Text>
         </View>
 
-        <Text style={styles.aiHeroTitle}>Vehicle Valuation & Deal Pricing</Text>
+        <Text style={styles.aiHeroTitle}>Dealership Analytics & Ledger</Text>
         <Text style={styles.aiHeroDesc}>
-          Calculate customer quote codes (MV-Codes), projected dealer margins, and review Krishnagiri regional demand signals.
+          Review date-wise vehicle purchases, closed deals, agent commissions paid, and net showroom profit margins.
         </Text>
 
         <View style={styles.aiHeroFooter}>
-          <Text style={styles.aiHeroCta}>Open Valuation Engine →</Text>
+          <Text style={styles.aiHeroCta}>View Financial Reports →</Text>
         </View>
       </TouchableOpacity>
 
@@ -266,15 +264,17 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
                 subtitle="Ready for sale"
                 accentColor={colors.available}
                 badgeText="AVAILABLE"
+                onPress={onNavigateToVehicles}
               />
             </View>
             <View style={styles.halfCol}>
               <StatCard
                 title="Total Sold"
                 value={`${stats?.vehicles?.sold ?? 0} Units`}
-                subtitle="Delivered to buyers"
+                subtitle="Tap to view sold deals"
                 accentColor={colors.sold}
                 badgeText="SOLD"
+                onPress={() => setShowSoldModal(true)}
               />
             </View>
           </View>
@@ -342,10 +342,10 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
 
             <TouchableOpacity
               style={styles.aiGrowthCardBtn}
-              onPress={() => (onNavigateToAi ? onNavigateToAi() : setShowAiModal(true))}
+              onPress={onNavigateToReports}
               activeOpacity={0.8}
             >
-              <Text style={styles.aiGrowthCardBtnText}>Open AI Strategic Advisor & Simulator →</Text>
+              <Text style={styles.aiGrowthCardBtnText}>View Showroom Financial Reports →</Text>
             </TouchableOpacity>
           </View>
         </>
@@ -412,12 +412,41 @@ export const DashboardScreen: React.FC<DashboardScreenProps> = ({
         </View>
       )}
 
-      {/* AI Growth Intelligence & Free 10 Keys Modal */}
-      <AIGrowthInsights
-        visible={showAiModal}
-        onClose={() => setShowAiModal(false)}
-        stockCapital={stats?.financials?.current_investment ?? 10445000}
-        expectedSales={stats?.financials?.expected_inventory_value ?? 12625000}
+      {/* A Product of LYTIC High-Tech Dealership Branding */}
+      <View style={{ alignItems: 'center', marginTop: 22, paddingBottom: 14, gap: 6 }}>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            backgroundColor: '#FFFFFF',
+            paddingHorizontal: 14,
+            paddingVertical: 7,
+            borderRadius: 20,
+            borderWidth: 1,
+            borderColor: '#E2E8F0',
+            gap: 6,
+            shadowColor: '#000',
+            shadowOffset: { width: 0, height: 1 },
+            shadowOpacity: 0.05,
+            shadowRadius: 3,
+            elevation: 1
+          }}
+        >
+          <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: '#3B82F6' }} />
+          <Text style={{ fontSize: 11, fontWeight: '700', color: '#475569' }}>
+            A Product of <Text style={{ fontWeight: '900', color: '#0F172A', letterSpacing: 0.5 }}>LYTIC</Text>
+          </Text>
+        </View>
+        <Text style={{ fontSize: 9.5, color: '#94A3B8', fontWeight: '600' }}>
+          Mani Auto Consulting • Safe & Transparent Dealings
+        </Text>
+      </View>
+
+      {/* Total Sold Deals Modal */}
+      <SoldVehiclesModal
+        visible={showSoldModal}
+        onClose={() => setShowSoldModal(false)}
+        onSelectVehicle={onSelectVehicle}
       />
     </ScrollView>
   );

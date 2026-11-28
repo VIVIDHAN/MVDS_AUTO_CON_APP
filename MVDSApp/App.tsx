@@ -1,15 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
   TouchableOpacity,
   StyleSheet,
-  StatusBar
+  StatusBar,
+  ActivityIndicator
 } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from './src/theme/colors';
 import { User, Vehicle } from './src/types';
-import { setAuthToken } from './src/api/client';
+import { setAuthToken, loadStoredSession } from './src/api/client';
 import { SplashScreen } from './src/screens/SplashScreen';
 import { LoginScreen } from './src/screens/LoginScreen';
 import { DashboardScreen } from './src/screens/DashboardScreen';
@@ -18,7 +19,7 @@ import { VehicleDetailScreen } from './src/screens/VehicleDetailScreen';
 import { AddVehicleScreen } from './src/screens/AddVehicleScreen';
 import { CustomersScreen } from './src/screens/CustomersScreen';
 import { ProfileScreen } from './src/screens/ProfileScreen';
-import { AIEngineScreen } from './src/screens/AIEngineScreen';
+import { ReportsScreen } from './src/screens/ReportsScreen';
 import { TeamsNavBar, NavTabType } from './src/components/TeamsNavBar';
 
 type TabKey = NavTabType;
@@ -29,6 +30,7 @@ function MainApp(): React.JSX.Element {
   // Splash & Auth states
   const [showSplash, setShowSplash] = useState(true);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [checkingSession, setCheckingSession] = useState(true);
 
   // Tab & Sub-screen navigation states
   const [activeTab, setActiveTab] = useState<TabKey>('dashboard');
@@ -37,12 +39,38 @@ function MainApp(): React.JSX.Element {
   const [vehicleToEdit, setVehicleToEdit] = useState<Vehicle | null>(null);
   const [inventoryRefreshKey, setInventoryRefreshKey] = useState(0);
 
+  // Check persistent session from AsyncStorage on startup
+  useEffect(() => {
+    async function restoreAuth() {
+      try {
+        const stored = await loadStoredSession();
+        if (stored.token && stored.user) {
+          setCurrentUser(stored.user);
+        }
+      } catch (err) {
+        console.warn('Session check failed:', err);
+      } finally {
+        setCheckingSession(false);
+      }
+    }
+    restoreAuth();
+  }, []);
+
   // 1. Splash Screen
   if (showSplash) {
     return <SplashScreen onFinish={() => setShowSplash(false)} />;
   }
 
-  // 2. Login Screen
+  // Session restoring indicator
+  if (checkingSession) {
+    return (
+      <View style={[styles.root, styles.center]}>
+        <ActivityIndicator color={colors.primary} size="large" />
+      </View>
+    );
+  }
+
+  // 2. Login Screen (if user not authenticated)
   if (!currentUser) {
     return (
       <LoginScreen
@@ -54,8 +82,8 @@ function MainApp(): React.JSX.Element {
     );
   }
 
-  const handleLogout = () => {
-    setAuthToken(null, null);
+  const handleLogout = async () => {
+    await setAuthToken(null, null);
     setCurrentUser(null);
     setSelectedVehicleId(null);
     setShowAddVehicle(false);
@@ -116,7 +144,7 @@ function MainApp(): React.JSX.Element {
             onNavigateToVehicles={() => setActiveTab('vehicles')}
             onNavigateToAddVehicle={handleOpenAddVehicle}
             onNavigateToCustomers={() => setActiveTab('customers')}
-            onNavigateToAi={() => setActiveTab('ai')}
+            onNavigateToReports={() => setActiveTab('reports')}
             onNavigateToProfile={() => setActiveTab('profile')}
             onSelectVehicle={handleOpenVehicleDetail}
           />
@@ -132,10 +160,11 @@ function MainApp(): React.JSX.Element {
           />
         );
         break;
-      case 'ai':
+      case 'reports':
         currentContent = (
-          <AIEngineScreen
+          <ReportsScreen
             onNavigateToVehicles={() => setActiveTab('vehicles')}
+            onSelectVehicle={handleOpenVehicleDetail}
           />
         );
         break;
@@ -199,5 +228,9 @@ const styles = StyleSheet.create({
   },
   body: {
     flex: 1
+  },
+  center: {
+    justifyContent: 'center',
+    alignItems: 'center'
   }
 });

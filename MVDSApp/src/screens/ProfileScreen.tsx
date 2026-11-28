@@ -318,6 +318,33 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ user, onLogout, on
         <Text style={[styles.footerSub, { marginTop: 4, color: colors.primary, fontWeight: '700' }]}>
           Hotlines: 7868882003 • 6383784040 • 9486070567
         </Text>
+
+        {/* A Product of LYTIC High-Tech Dealership Branding */}
+        <View style={{ alignItems: 'center', marginTop: 14, gap: 4 }}>
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              backgroundColor: '#FFFFFF',
+              paddingHorizontal: 12,
+              paddingVertical: 6,
+              borderRadius: 20,
+              borderWidth: 1,
+              borderColor: '#E2E8F0',
+              gap: 6,
+              shadowColor: '#000',
+              shadowOffset: { width: 0, height: 1 },
+              shadowOpacity: 0.04,
+              shadowRadius: 2,
+              elevation: 1
+            }}
+          >
+            <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: '#3B82F6' }} />
+            <Text style={{ fontSize: 11, fontWeight: '700', color: '#475569' }}>
+              A Product of <Text style={{ fontWeight: '900', color: '#0F172A', letterSpacing: 0.5 }}>LYTIC</Text>
+            </Text>
+          </View>
+        </View>
       </View>
     </ScrollView>
   );

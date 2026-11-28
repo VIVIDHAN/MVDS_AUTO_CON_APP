@@ -25,8 +25,8 @@ interface LoginScreenProps {
 
 export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
   const insets = useSafeAreaInsets();
-  const [phone, setPhone] = useState('1234567890');
-  const [password, setPassword] = useState('reset123');
+  const [phone, setPhone] = useState('7868882003');
+  const [password, setPassword] = useState('MVDS@123');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -35,9 +35,11 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
   const [phoneFocused, setPhoneFocused] = useState(false);
   const [passwordFocused, setPasswordFocused] = useState(false);
 
+  const phoneInputRef = useRef<any>(null);
+
   // Smooth Entrance Animations
   const fadeAnim = useRef(new Animated.Value(0)).current;
-  const slideAnim = useRef(new Animated.Value(24)).current;
+  const slideAnim = useRef(new Animated.Value(20)).current;
   const pulseAnim = useRef(new Animated.Value(1)).current;
   const btnScale = useRef(new Animated.Value(1)).current;
 
@@ -45,13 +47,13 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
     Animated.parallel([
       Animated.timing(fadeAnim, {
         toValue: 1,
-        duration: 650,
+        duration: 500,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: true
       }),
       Animated.timing(slideAnim, {
         toValue: 0,
-        duration: 650,
+        duration: 500,
         easing: Easing.out(Easing.cubic),
         useNativeDriver: true
       })
@@ -61,7 +63,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
     Animated.loop(
       Animated.sequence([
         Animated.timing(pulseAnim, {
-          toValue: 1.25,
+          toValue: 1.2,
           duration: 1200,
           easing: Easing.inOut(Easing.ease),
           useNativeDriver: true
@@ -74,6 +76,12 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
         })
       ])
     ).start();
+
+    // Auto-focus phone input on screen render so keyboard opens immediately
+    const timer = setTimeout(() => {
+      phoneInputRef.current?.focus();
+    }, 250);
+    return () => clearTimeout(timer);
   }, [fadeAnim, slideAnim, pulseAnim]);
 
   const handlePressIn = () => {
@@ -91,9 +99,9 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
     }).start();
   };
 
-  const fillTestCredentials = () => {
-    setPhone('1234567890');
-    setPassword('reset123');
+  const fillDealerCredentials = () => {
+    setPhone('7868882003');
+    setPassword('MVDS@123');
     setErrorMessage(null);
   };
 
@@ -115,7 +123,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
       }
     } catch (err: any) {
       console.error('Login error:', err);
-      setErrorMessage(err.message || 'Unable to connect to backend server. Ensure MySQL and server are running.');
+      setErrorMessage(err.message || 'Unable to connect to backend server. Ensure server is running.');
     } finally {
       setLoading(false);
     }
@@ -128,9 +136,12 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
     >
       <StatusBar barStyle="light-content" />
 
-      {/* Deep Royal Brand Top Backdrop */}
+      {/* Deep Midnight Blue Brand Header with Sleek Automotive Styling */}
       <View style={styles.topBackdrop}>
-        {/* Official Brand Logo Illuminated Card */}
+        {/* Decorative Modern Headlight / Grille Ambient Glow */}
+        <View style={styles.ambientGlow} />
+
+        {/* Official Brand Logo Card */}
         <View style={styles.logoCardWrapper}>
           <Image
             source={require('../../assets/applogo.png')}
@@ -139,7 +150,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
           />
         </View>
 
-        {/* Proprietor & Fleet Spectrum */}
+        {/* Proprietor & Fleet Taglines */}
         <Text style={styles.proprietorText}>Prop. M.V. Deena</Text>
         <Text style={styles.brandTagline}>Buy & Sell • All Types of Vehicles A to Z • Krishnagiri</Text>
       </View>
@@ -158,47 +169,50 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
             }
           ]}
         >
-          {/* Main Floating Elevated Login Card */}
+          {/* Main Floating Dealer Card */}
           <View style={styles.loginCard}>
-            {/* Card Header Row */}
-            <View style={styles.cardHeader}>
+            {/* Card Header & Security Badge */}
+            <View style={styles.cardHeaderRow}>
               <View>
                 <Text style={styles.cardTitle}>Dealer Portal Sign In</Text>
                 <Text style={styles.cardSubtitle}>
-                  Access showroom fleet, AI price cipher & customer records
+                  Manage your vehicle inventory, pricing and customer records.
                 </Text>
               </View>
               <View style={styles.securityBadge}>
-                <View style={styles.lockIconBox}>
-                  <View style={styles.lockShackle} />
-                  <View style={styles.lockBody} />
-                </View>
-                <Text style={styles.securityText}>256-Bit SSL</Text>
+                <Text style={styles.securityText}>🔒 256-Bit SSL</Text>
               </View>
             </View>
 
-            {/* Error Message Alert */}
-            {errorMessage && (
+            {/* Error Message Box */}
+            {errorMessage ? (
               <View style={styles.errorBox}>
                 <Text style={styles.errorText}>{errorMessage}</Text>
               </View>
-            )}
+            ) : null}
 
-            {/* Mobile Number Input */}
+            {/* Phone Input with +91 Prefix & AutoFocus */}
             <View style={styles.inputGroup}>
               <Text style={styles.inputLabel}>REGISTERED MOBILE NUMBER</Text>
-              <View style={[styles.inputWrapper, phoneFocused && styles.inputWrapperFocused]}>
+              <View
+                style={[
+                  styles.inputWrapper,
+                  phoneFocused && styles.inputWrapperFocused
+                ]}
+              >
                 <View style={styles.prefixPill}>
                   <Text style={styles.prefixText}>+91</Text>
                 </View>
                 <TextInput
+                  ref={phoneInputRef}
                   style={styles.textInput}
-                  placeholder="10-digit phone number"
-                  placeholderTextColor={colors.textMuted}
+                  placeholder="Enter 10-digit mobile number"
+                  placeholderTextColor="#94A3B8"
                   value={phone}
                   onChangeText={setPhone}
                   keyboardType="phone-pad"
-                  autoCapitalize="none"
+                  maxLength={14}
+                  autoFocus={true}
                   onFocus={() => setPhoneFocused(true)}
                   onBlur={() => setPhoneFocused(false)}
                 />
@@ -208,30 +222,35 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
             {/* Password Input */}
             <View style={styles.inputGroup}>
               <Text style={styles.inputLabel}>DEALER SECURITY PASSWORD</Text>
-              <View style={[styles.inputWrapper, passwordFocused && styles.inputWrapperFocused]}>
+              <View
+                style={[
+                  styles.inputWrapper,
+                  passwordFocused && styles.inputWrapperFocused
+                ]}
+              >
                 <TextInput
-                  style={[styles.textInput, { flex: 1 }]}
-                  placeholder="Enter secret password"
-                  placeholderTextColor={colors.textMuted}
+                  style={styles.textInput}
+                  placeholder="Enter password"
+                  placeholderTextColor="#94A3B8"
                   value={password}
                   onChangeText={setPassword}
                   secureTextEntry={!showPassword}
-                  autoCapitalize="none"
                   onFocus={() => setPasswordFocused(true)}
                   onBlur={() => setPasswordFocused(false)}
                 />
                 <TouchableOpacity
-                  onPress={() => setShowPassword(!showPassword)}
                   style={styles.toggleBtn}
-                  activeOpacity={0.7}
+                  onPress={() => setShowPassword(!showPassword)}
                   hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                 >
-                  <Text style={styles.toggleBtnText}>{showPassword ? 'HIDE' : 'SHOW'}</Text>
+                  <Text style={styles.toggleBtnText}>
+                    {showPassword ? 'HIDE' : 'SHOW'}
+                  </Text>
                 </TouchableOpacity>
               </View>
             </View>
 
-            {/* Animated Sign-In Button */}
+            {/* Submit Sign In Button */}
             <Animated.View style={{ transform: [{ scale: btnScale }] }}>
               <TouchableOpacity
                 style={[styles.submitButton, loading && styles.submitButtonDisabled]}
@@ -243,8 +262,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
               >
                 {loading ? (
                   <View style={styles.loadingRow}>
-                    <ActivityIndicator color={colors.textInverse} size="small" />
-                    <Text style={styles.loadingText}>Authenticating with Showroom Vault...</Text>
+                    <ActivityIndicator color="#FFFFFF" size="small" />
+                    <Text style={styles.loadingText}>Authenticating with Showroom Server...</Text>
                   </View>
                 ) : (
                   <Text style={styles.submitButtonText}>Sign In to Showroom Portal →</Text>
@@ -252,30 +271,51 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
               </TouchableOpacity>
             </Animated.View>
 
-            {/* Discreet One-Tap Demo Helper Chip */}
+            {/* Auto-Fill Credentials Chip */}
             <TouchableOpacity
               style={styles.demoFillChip}
-              onPress={fillTestCredentials}
-              activeOpacity={0.75}
+              onPress={fillDealerCredentials}
+              activeOpacity={0.7}
             >
               <View style={styles.demoDot} />
               <Text style={styles.demoFillText}>
-                Demo Account: <Text style={styles.demoFillBold}>1234567890 / reset123</Text> (Tap to Auto-Fill)
+                Official Login:{' '}
+                <Text style={styles.demoFillBold}>7868882003</Text> /{' '}
+                <Text style={styles.demoFillBold}>MVDS@123</Text> (Tap to Fill)
               </Text>
             </TouchableOpacity>
+
+            {/* Trust and Verification Ribbon */}
+            <View style={styles.trustRibbon}>
+              <View style={styles.trustItem}>
+                <View style={styles.trustBullet} />
+                <Text style={styles.trustText}>Tamil Nadu RTO Standards</Text>
+              </View>
+              <View style={styles.trustDivider} />
+              <View style={styles.trustItem}>
+                <View style={styles.trustBullet} />
+                <Text style={styles.trustText}>Encrypted Deal Records</Text>
+              </View>
+            </View>
           </View>
 
-          {/* Clean Commercial Footer */}
+          {/* Dealership Physical Address & Hotlines */}
           <View style={styles.footerWrap}>
             <Text style={styles.footerLocation}>
-              269 Nadu Paiyur, Krishnagiri Main Road • Pin 635112
+              📍 269 Nadu Paiyur, Krishnagiri Main Road • Pin 635112
             </Text>
             <Text style={styles.footerHotlines}>
-              Hotlines: 7868882003 • 6383784040 • 9486070567
+              📞 Hotlines: 7868882003 • 6383784040 • 9486070567
             </Text>
             <Text style={styles.footerMotto}>
-              "Your Dream Vehicle, Our Priority" • Safe & Transparent Dealings
+              Your Dream Vehicle, Our Priority • Safe & Transparent Dealings
             </Text>
+
+            {/* A Product of LYTIC High-Tech Branding Badge */}
+            <View style={styles.lyticBrandBadge}>
+              <View style={styles.lyticPulseDot} />
+              <Text style={styles.lyticBrandText}>A Product of <Text style={styles.lyticBrandHighlight}>LYTIC</Text></Text>
+            </View>
           </View>
         </Animated.View>
       </ScrollView>
@@ -286,90 +326,64 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F1F5F9'
+    backgroundColor: '#071228'
   },
   topBackdrop: {
-    backgroundColor: '#0F172A',
-    paddingTop: 24,
-    paddingBottom: 42,
-    paddingHorizontal: 20,
+    backgroundColor: '#071228',
+    paddingTop: 16,
+    paddingBottom: 24,
     alignItems: 'center',
-    position: 'relative',
-    borderBottomLeftRadius: 28,
-    borderBottomRightRadius: 28
+    paddingHorizontal: 20,
+    position: 'relative'
+  },
+  ambientGlow: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    width: 180,
+    height: 140,
+    backgroundColor: 'rgba(37, 99, 235, 0.12)',
+    borderBottomLeftRadius: 100
   },
   logoCardWrapper: {
-    width: 240,
-    height: 100,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 18,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 12,
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.18,
+    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    borderRadius: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.15)',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.35,
     shadowRadius: 10,
     elevation: 6,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.2)'
+    marginBottom: 10
   },
   officialLogoImage: {
-    width: '100%',
-    height: '100%'
-  },
-  brandBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: 'rgba(37,99,235,0.18)',
-    borderWidth: 1,
-    borderColor: 'rgba(37,99,235,0.4)',
-    paddingHorizontal: 10,
-    paddingVertical: 3.5,
-    borderRadius: 12,
-    marginBottom: 8,
-    gap: 6
-  },
-  liveDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: colors.available
-  },
-  brandBadgeText: {
-    color: '#93C5FD',
-    fontSize: 9.5,
-    fontWeight: '900',
-    letterSpacing: 0.8
-  },
-  brandTitle: {
-    color: '#FFFFFF',
-    fontSize: 22,
-    fontWeight: '900',
-    letterSpacing: 0.2,
-    textAlign: 'center'
-  },
-  brandTagline: {
-    color: '#94A3B8',
-    fontSize: 10.5,
-    fontWeight: '700',
-    letterSpacing: 0.6,
-    marginTop: 2,
-    textAlign: 'center'
+    width: 260,
+    height: 64
   },
   proprietorText: {
-    color: '#60A5FA',
+    color: '#93C5FD',
     fontSize: 13,
     fontWeight: '800',
+    letterSpacing: 0.5,
+    marginTop: 2
+  },
+  brandTagline: {
+    color: 'rgba(255, 255, 255, 0.7)',
+    fontSize: 10.5,
+    fontWeight: '600',
     marginTop: 4,
     textAlign: 'center'
   },
   scrollContent: {
     flexGrow: 1,
-    paddingHorizontal: 16,
-    marginTop: -24,
+    backgroundColor: '#F1F5F9',
+    borderTopLeftRadius: 26,
+    borderTopRightRadius: 26,
+    paddingHorizontal: 18,
+    paddingTop: 22,
     paddingBottom: 24
   },
   animatedContainer: {
@@ -377,71 +391,48 @@ const styles = StyleSheet.create({
   },
   loginCard: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 20,
-    padding: 20,
-    borderWidth: 1,
-    borderColor: 'rgba(15,23,42,0.06)',
+    borderRadius: 18,
+    padding: 18,
     shadowColor: '#0F172A',
-    shadowOffset: { width: 0, height: 6 },
+    shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.08,
-    shadowRadius: 14,
-    elevation: 4
+    shadowRadius: 16,
+    elevation: 4,
+    borderWidth: 1,
+    borderColor: '#E2E8F0'
   },
-  cardHeader: {
+  cardHeaderRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
     marginBottom: 16,
     paddingBottom: 12,
     borderBottomWidth: 1,
-    borderBottomColor: colors.borderLight
+    borderBottomColor: '#F1F5F9'
   },
   cardTitle: {
     fontSize: 18,
     fontWeight: '900',
-    color: colors.textPrimary,
+    color: '#0F172A',
     letterSpacing: -0.2
   },
   cardSubtitle: {
-    fontSize: 11.5,
-    color: colors.textMuted,
-    marginTop: 2,
-    maxWidth: 240,
+    fontSize: 11,
+    color: '#64748B',
+    marginTop: 3,
+    maxWidth: 220,
     lineHeight: 15
   },
   securityBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
     backgroundColor: '#ECFDF5',
-    paddingHorizontal: 7,
-    paddingVertical: 3,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: '#A7F3D0',
-    gap: 4
-  },
-  lockIconBox: {
-    alignItems: 'center',
-    width: 8,
-    height: 10
-  },
-  lockShackle: {
-    width: 6,
-    height: 4,
-    borderTopLeftRadius: 3,
-    borderTopRightRadius: 3,
-    borderWidth: 1,
-    borderColor: colors.available,
-    borderBottomWidth: 0
-  },
-  lockBody: {
-    width: 8,
-    height: 5,
-    borderRadius: 1,
-    backgroundColor: colors.available
+    borderColor: '#A7F3D0'
   },
   securityText: {
-    color: colors.available,
+    color: '#059669',
     fontSize: 9.5,
     fontWeight: '800'
   },
@@ -463,7 +454,7 @@ const styles = StyleSheet.create({
     marginBottom: 14
   },
   inputLabel: {
-    color: colors.textMuted,
+    color: '#64748B',
     fontSize: 10,
     fontWeight: '800',
     letterSpacing: 0.5,
@@ -475,31 +466,31 @@ const styles = StyleSheet.create({
     backgroundColor: '#F8FAFC',
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: colors.border,
-    paddingHorizontal: 12,
+    borderColor: '#CBD5E1',
+    paddingHorizontal: 10,
     height: 48
   },
   inputWrapperFocused: {
-    borderColor: colors.primary,
+    borderColor: '#2563EB',
     backgroundColor: '#EFF6FF'
   },
   prefixPill: {
-    backgroundColor: colors.surfaceElevated,
+    backgroundColor: '#FFFFFF',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 6,
     marginRight: 8,
     borderWidth: 1,
-    borderColor: colors.borderLight
+    borderColor: '#E2E8F0'
   },
   prefixText: {
-    color: colors.textPrimary,
+    color: '#0F172A',
     fontSize: 13,
     fontWeight: '900'
   },
   textInput: {
     flex: 1,
-    color: colors.textPrimary,
+    color: '#0F172A',
     fontSize: 14,
     fontWeight: '700',
     paddingVertical: 0
@@ -509,29 +500,29 @@ const styles = StyleSheet.create({
     paddingVertical: 4
   },
   toggleBtnText: {
-    color: colors.primary,
+    color: '#2563EB',
     fontSize: 11,
     fontWeight: '900',
     letterSpacing: 0.5
   },
   submitButton: {
-    backgroundColor: colors.primary,
+    backgroundColor: '#2563EB',
     borderRadius: 10,
     height: 48,
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 6,
-    shadowColor: colors.primary,
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.28,
-    shadowRadius: 6,
+    shadowColor: '#2563EB',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
     elevation: 3
   },
   submitButtonDisabled: {
     opacity: 0.6
   },
   submitButtonText: {
-    color: colors.textInverse,
+    color: '#FFFFFF',
     fontSize: 14,
     fontWeight: '900',
     letterSpacing: 0.3
@@ -542,8 +533,8 @@ const styles = StyleSheet.create({
     gap: 8
   },
   loadingText: {
-    color: colors.textInverse,
-    fontSize: 12.5,
+    color: '#FFFFFF',
+    fontSize: 12,
     fontWeight: '800'
   },
   demoFillChip: {
@@ -556,23 +547,22 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     marginTop: 12,
     borderWidth: 1,
-    borderColor: colors.borderLight,
+    borderColor: '#E2E8F0',
     gap: 6
   },
   demoDot: {
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: colors.primary
+    backgroundColor: '#2563EB'
   },
   demoFillText: {
     fontSize: 11,
-    color: colors.textSecondary
+    color: '#475569'
   },
   demoFillBold: {
     fontWeight: '800',
-    color: colors.primary,
-    fontFamily: 'Courier'
+    color: '#2563EB'
   },
   trustRibbon: {
     flexDirection: 'row',
@@ -584,7 +574,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     marginTop: 14,
     borderWidth: 1,
-    borderColor: colors.borderLight
+    borderColor: '#E2E8F0'
   },
   trustItem: {
     flexDirection: 'row',
@@ -595,41 +585,74 @@ const styles = StyleSheet.create({
     width: 4,
     height: 4,
     borderRadius: 2,
-    backgroundColor: colors.available
+    backgroundColor: '#10B981'
   },
   trustText: {
-    color: colors.textMuted,
+    color: '#64748B',
     fontSize: 9.5,
     fontWeight: '700'
   },
   trustDivider: {
     width: 1,
     height: 12,
-    backgroundColor: colors.borderLight
+    backgroundColor: '#CBD5E1'
   },
   footerWrap: {
     alignItems: 'center',
     marginTop: 16,
     paddingVertical: 8,
-    gap: 3
+    gap: 4
   },
   footerLocation: {
     fontSize: 11,
     fontWeight: '700',
-    color: colors.textMuted,
+    color: '#64748B',
     textAlign: 'center'
   },
   footerHotlines: {
     fontSize: 11,
     fontWeight: '800',
-    color: colors.primary,
+    color: '#2563EB',
     marginTop: 1
   },
   footerMotto: {
     fontSize: 10,
     fontStyle: 'italic',
-    color: colors.textMuted,
+    color: '#64748B',
     marginTop: 2,
     textAlign: 'center'
+  },
+  lyticBrandBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    marginTop: 12,
+    gap: 6,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+    elevation: 1
+  },
+  lyticPulseDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: '#3B82F6'
+  },
+  lyticBrandText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#475569'
+  },
+  lyticBrandHighlight: {
+    fontWeight: '900',
+    color: '#0F172A',
+    letterSpacing: 0.5
   }
 });

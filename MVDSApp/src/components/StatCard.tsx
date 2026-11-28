@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { colors } from '../theme/colors';
 
 interface StatCardProps {
@@ -8,6 +8,7 @@ interface StatCardProps {
   subtitle?: string;
   accentColor?: string;
   badgeText?: string;
+  onPress?: () => void;
 }
 
 export const StatCard: React.FC<StatCardProps> = ({
@@ -15,9 +16,10 @@ export const StatCard: React.FC<StatCardProps> = ({
   value,
   subtitle,
   accentColor = colors.primary,
-  badgeText
+  badgeText,
+  onPress
 }) => {
-  return (
+  const content = (
     <View style={styles.card}>
       <View style={styles.headerRow}>
         <Text style={styles.title} numberOfLines={1}>{title}</Text>
@@ -31,6 +33,16 @@ export const StatCard: React.FC<StatCardProps> = ({
       {subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
     </View>
   );
+
+  if (onPress) {
+    return (
+      <TouchableOpacity onPress={onPress} activeOpacity={0.75}>
+        {content}
+      </TouchableOpacity>
+    );
+  }
+
+  return content;
 };
 
 const styles = StyleSheet.create({

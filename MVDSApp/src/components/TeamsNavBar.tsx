@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { colors } from '../theme/colors';
 
-export type NavTabType = 'dashboard' | 'vehicles' | 'ai' | 'customers' | 'profile';
+export type NavTabType = 'dashboard' | 'vehicles' | 'reports' | 'customers' | 'profile';
 
 interface TeamsNavBarProps {
   activeTab: NavTabType;
@@ -11,32 +11,58 @@ interface TeamsNavBarProps {
   inStockVehicleCount?: number;
 }
 
-// AI Engine Neural Chip Icon
-const AiNavIcon = ({ active }: { active: boolean }) => {
+// Reports Analytics & Financial Ledger Bar Chart Icon
+const ReportsNavIcon = ({ active }: { active: boolean }) => {
   const c = active ? colors.primary : colors.textMuted;
   return (
     <View style={iconStyles.box}>
-      {/* Outer Chip Box */}
+      {/* Bar 1 */}
       <View
-        style={[
-          iconStyles.aiChipBox,
-          {
-            borderColor: c,
-            backgroundColor: active ? 'rgba(37,99,235,0.12)' : 'transparent'
-          }
-        ]}
-      >
-        <Text style={[iconStyles.aiChipLabel, { color: c }]}>AI</Text>
-      </View>
-      {/* Top Pins */}
-      <View style={[iconStyles.aiPinTop1, { backgroundColor: c }]} />
-      <View style={[iconStyles.aiPinTop2, { backgroundColor: c }]} />
-      {/* Bottom Pins */}
-      <View style={[iconStyles.aiPinBottom1, { backgroundColor: c }]} />
-      <View style={[iconStyles.aiPinBottom2, { backgroundColor: c }]} />
-      {/* Left/Right Pins */}
-      <View style={[iconStyles.aiPinLeft, { backgroundColor: c }]} />
-      <View style={[iconStyles.aiPinRight, { backgroundColor: c }]} />
+        style={{
+          position: 'absolute',
+          bottom: 2,
+          left: 3,
+          width: 4,
+          height: 8,
+          backgroundColor: c,
+          borderRadius: 1
+        }}
+      />
+      {/* Bar 2 */}
+      <View
+        style={{
+          position: 'absolute',
+          bottom: 2,
+          left: 9,
+          width: 4,
+          height: 14,
+          backgroundColor: c,
+          borderRadius: 1
+        }}
+      />
+      {/* Bar 3 */}
+      <View
+        style={{
+          position: 'absolute',
+          bottom: 2,
+          left: 15,
+          width: 4,
+          height: 19,
+          backgroundColor: c,
+          borderRadius: 1
+        }}
+      />
+      {/* Baseline */}
+      <View
+        style={{
+          position: 'absolute',
+          bottom: 0,
+          left: 1,
+          right: 1,
+          height: 1.5,
+          backgroundColor: c
+        }}
+      />
     </View>
   );
 };
@@ -181,9 +207,9 @@ export const TeamsNavBar: React.FC<TeamsNavBarProps> = ({
       badgeColor: colors.primary
     },
     {
-      id: 'ai' as NavTabType,
-      label: 'AI Engine',
-      icon: <AiNavIcon active={activeTab === 'ai'} />
+      id: 'reports' as NavTabType,
+      label: 'Reports',
+      icon: <ReportsNavIcon active={activeTab === 'reports'} />
     },
     {
       id: 'customers' as NavTabType,

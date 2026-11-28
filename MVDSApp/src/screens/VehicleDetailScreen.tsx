@@ -11,7 +11,9 @@ import {
   ActivityIndicator,
   Keyboard,
   Dimensions,
-  Platform
+  Platform,
+  Image,
+  BackHandler
 } from 'react-native';
 import { colors } from '../theme/colors';
 import { api } from '../api/client';
@@ -40,9 +42,12 @@ export const VehicleDetailScreen: React.FC<VehicleDetailScreenProps> = ({
   const [showSoldModal, setShowSoldModal] = useState(false);
   const [selectedCustomerId, setSelectedCustomerId] = useState<number | null>(null);
   const [finalSellPrice, setFinalSellPrice] = useState('');
+  const [soldCommissionAmount, setSoldCommissionAmount] = useState('');
+  const [soldCommissionAgentName, setSoldCommissionAgentName] = useState('');
   const [sellingNotes, setSellingNotes] = useState('');
   const [submittingSold, setSubmittingSold] = useState(false);
   const [keyboardHeight, setKeyboardHeight] = useState(0);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
 
   useEffect(() => {
     const showSub = Keyboard.addListener(
@@ -69,6 +74,12 @@ export const VehicleDetailScreen: React.FC<VehicleDetailScreenProps> = ({
       if (res.success) {
         setVehicle(res.vehicle);
         setFinalSellPrice(String(res.vehicle.selling_price || res.vehicle.bought_price));
+        if (res.vehicle.commission_amount) {
+          setSoldCommissionAmount(String(res.vehicle.commission_amount));
+        }
+        if (res.vehicle.commission_agent_name) {
+          setSoldCommissionAgentName(res.vehicle.commission_agent_name);
+        }
       }
     } catch (err) {
       console.error('Fetch detail error:', err);
@@ -95,7 +106,14 @@ export const VehicleDetailScreen: React.FC<VehicleDetailScreenProps> = ({
   useEffect(() => {
     fetchDetail();
     fetchCustomersList();
-  }, [vehicleId]);
+
+    const backAction = () => {
+      onBack();
+      return true;
+    };
+    const backHandler = BackHandler.addEventListener('hardwareBackPress', backAction);
+    return () => backHandler.remove();
+  }, [vehicleId, onBack]);
 
   const formatCurrency = (val?: number | string | null) => {
     if (val === null || val === undefined || isNaN(Number(val))) return '₹0';
@@ -130,6 +148,8 @@ export const VehicleDetailScreen: React.FC<VehicleDetailScreenProps> = ({
       const res = await api.markVehicleSold(vehicleId, {
         customer_id: selectedCustomerId,
         selling_price: parseFloat(finalSellPrice),
+        commission_amount: soldCommissionAmount ? parseFloat(soldCommissionAmount) : undefined,
+        commission_agent_name: soldCommissionAgentName.trim() || undefined,
         date_sold: new Date().toISOString(),
         notes: sellingNotes
       });
@@ -184,8 +204,26 @@ export const VehicleDetailScreen: React.FC<VehicleDetailScreenProps> = ({
   const isSold = vehicle.status === 'SOLD';
   const boughtVal = Number(vehicle.bought_price) || 0;
   const sellVal = Number(vehicle.selling_price) || 0;
-  const marginVal = sellVal - boughtVal;
+  const commVal = Number(vehicle.commission_amount) || 0;
+  const marginVal = sellVal - boughtVal - commVal;
   const marginPct = boughtVal > 0 ? ((marginVal / boughtVal) * 100).toFixed(1) : '0';
+
+  // Parse photos array (up to 3 photos)
+  const vehiclePhotos: string[] = (() => {
+    if (vehicle.images && Array.isArray(vehicle.images) && vehicle.images.length > 0) {
+      return vehicle.images;
+    }
+    if (vehicle.images_json) {
+      try {
+        const parsed = JSON.parse(vehicle.images_json);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      } catch (e) {}
+    }
+    if (vehicle.image_base64) return [vehicle.image_base64];
+    return [];
+  })();
+
+  const activePhoto = vehiclePhotos[activeImageIndex] || vehicle.image_base64;
 
   return (
     <View style={styles.container}>
@@ -204,7 +242,7 @@ export const VehicleDetailScreen: React.FC<VehicleDetailScreenProps> = ({
         {/* Full Image Banner (Base64) */}
         <View style={styles.imageWrap}>
           <Base64Image
-            base64String={vehicle.image_base64}
+            base64String={activePhoto}
             style={styles.heroImage}
             vehicleType={vehicle.vehicle_type}
             brand={vehicle.brand}
@@ -213,6 +251,28 @@ export const VehicleDetailScreen: React.FC<VehicleDetailScreenProps> = ({
             <StatusBadge status={vehicle.status} size="md" />
           </View>
         </View>
+
+        {/* Multi-Photo Carousel Thumbnail Row if > 1 photo */}
+        {vehiclePhotos.length > 1 && (
+          <View style={{ flexDirection: 'row', gap: 8, paddingHorizontal: 16, marginTop: 10 }}>
+            {vehiclePhotos.map((photo, pIdx) => (
+              <TouchableOpacity
+                key={pIdx}
+                onPress={() => setActiveImageIndex(pIdx)}
+                style={{
+                  width: 58,
+                  height: 48,
+                  borderRadius: 8,
+                  overflow: 'hidden',
+                  borderWidth: 2,
+                  borderColor: activeImageIndex === pIdx ? colors.primary : '#CBD5E1'
+                }}
+              >
+                <Image source={{ uri: photo }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
+              </TouchableOpacity>
+            ))}
+          </View>
+        )}
 
         {/* Identity Section */}
         <View style={styles.identityCard}>
@@ -228,6 +288,62 @@ export const VehicleDetailScreen: React.FC<VehicleDetailScreenProps> = ({
             {vehicle.brand ? `${vehicle.brand} • ` : ''}{vehicle.model_year ? `${vehicle.model_year} Model • ` : ''}
             {vehicle.vehicle_type}
           </Text>
+        </View>
+
+        {/* Seller / Previous Owner Section (If recorded) */}
+        {(vehicle.seller_name || vehicle.seller_phone) && (
+          <View style={styles.sectionCard}>
+            <Text style={styles.cardHeader}>PURCHASED FROM (PREVIOUS OWNER DETAILS)</Text>
+            <View style={styles.buyerBox}>
+              <Text style={styles.buyerNameText}>{vehicle.seller_name || 'Previous Owner'}</Text>
+              {vehicle.seller_phone && (
+                <Text style={styles.buyerPhoneText}>Phone: {vehicle.seller_phone}</Text>
+              )}
+            </View>
+          </View>
+        )}
+
+        {/* Vehicle Condition & Document Verification Section */}
+        <View style={styles.sectionCard}>
+          <Text style={styles.cardHeader}>DOCUMENTATION & CONDITION CHECKLIST</Text>
+          <View style={styles.specRow}>
+            <Text style={styles.specLabel}>Battery Condition:</Text>
+            <Text style={[styles.specValue, { color: vehicle.has_battery ? '#059669' : '#DC2626' }]}>
+              {vehicle.has_battery ? '✓ Installed & Working' : '✗ No Battery'}
+            </Text>
+          </View>
+          <View style={styles.specRow}>
+            <Text style={styles.specLabel}>Insurance Policy:</Text>
+            <Text style={[styles.specValue, { color: vehicle.has_insurance ? '#059669' : '#DC2626' }]}>
+              {vehicle.has_insurance ? '✓ Active Coverage' : '✗ Expired / None'}
+            </Text>
+          </View>
+          <View style={styles.specRow}>
+            <Text style={styles.specLabel}>Fitness Certificate (FC):</Text>
+            <Text style={[styles.specValue, { color: vehicle.has_fc ? '#059669' : '#DC2626' }]}>
+              {vehicle.has_fc ? '✓ Valid FC' : '✗ Not Valid'}
+            </Text>
+          </View>
+          <View style={styles.specRow}>
+            <Text style={styles.specLabel}>RC Book (Registration):</Text>
+            <Text style={[styles.specValue, { color: vehicle.has_rc ? '#059669' : '#DC2626' }]}>
+              {vehicle.has_rc ? '✓ Original RC Available' : '✗ No RC Book'}
+            </Text>
+          </View>
+
+          {/* RC Document Photo Preview if attached */}
+          {Boolean(vehicle.has_rc && vehicle.rc_image_base64) && (
+            <View style={{ marginTop: 12, paddingTop: 10, borderTopWidth: 1, borderTopColor: '#F1F5F9' }}>
+              <Text style={{ fontSize: 10, fontWeight: '800', color: '#64748B', marginBottom: 6 }}>
+                RC BOOK DOCUMENT PHOTO
+              </Text>
+              <Image
+                source={{ uri: vehicle.rc_image_base64! }}
+                style={{ width: '100%', height: 160, borderRadius: 8, backgroundColor: '#E2E8F0' }}
+                resizeMode="contain"
+              />
+            </View>
+          )}
         </View>
 
         {/* Financial Breakdown (Bought Price vs Price Code vs Sell Price) */}
@@ -250,6 +366,17 @@ export const VehicleDetailScreen: React.FC<VehicleDetailScreenProps> = ({
             </View>
           </View>
 
+          {commVal > 0 && (
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', backgroundColor: '#FFFBEB', padding: 8, borderRadius: 8, marginBottom: 8 }}>
+              <Text style={{ fontSize: 11, fontWeight: '700', color: '#92400E' }}>
+                Agent Commission ({vehicle.commission_agent_name || 'Agent'}):
+              </Text>
+              <Text style={{ fontSize: 11.5, fontWeight: '900', color: '#B45309' }}>
+                -{formatCurrency(commVal)}
+              </Text>
+            </View>
+          )}
+
           <View style={styles.marginRow}>
             <View>
               <Text style={styles.marginLabel}>{isSold ? 'FINAL SOLD AMOUNT' : 'TARGET SELLING QUOTE'}</Text>
@@ -258,7 +385,7 @@ export const VehicleDetailScreen: React.FC<VehicleDetailScreenProps> = ({
               </Text>
             </View>
             <View style={styles.marginRight}>
-              <Text style={styles.marginLabel}>PROJECTED MARGIN</Text>
+              <Text style={styles.marginLabel}>NET DEALER MARGIN</Text>
               <Text style={[styles.marginProfit, marginVal < 0 && { color: colors.danger }]}>
                 {marginVal >= 0 ? `+${formatCurrency(marginVal)}` : formatCurrency(marginVal)} ({marginPct}%)
               </Text>
@@ -455,6 +582,31 @@ export const VehicleDetailScreen: React.FC<VehicleDetailScreenProps> = ({
                 value={finalSellPrice}
                 onChangeText={setFinalSellPrice}
               />
+
+              {/* Commission Amount & Agent Name (Optional) */}
+              <View style={{ flexDirection: 'row', gap: 10, marginTop: 4 }}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.modalInputLabel}>AGENT COMMISSION (₹)</Text>
+                  <TextInput
+                    style={styles.modalInput}
+                    keyboardType="numeric"
+                    placeholder="e.g. 2000"
+                    placeholderTextColor={colors.textMuted}
+                    value={soldCommissionAmount}
+                    onChangeText={setSoldCommissionAmount}
+                  />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.modalInputLabel}>AGENT NAME</Text>
+                  <TextInput
+                    style={styles.modalInput}
+                    placeholder="e.g. Anbu"
+                    placeholderTextColor={colors.textMuted}
+                    value={soldCommissionAgentName}
+                    onChangeText={setSoldCommissionAgentName}
+                  />
+                </View>
+              </View>
 
               {/* Sale Notes */}
               <Text style={styles.modalInputLabel}>TRANSACTION NOTES</Text>
