@@ -76,44 +76,54 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
             </div>
           </div>
 
-          {/* Right Column: Featured Dealership Card */}
+          {/* Right Column: Proprietor Card with Deena Photo (Pure White Background) */}
           <div className="lg:col-span-5">
-            <div className="bg-zinc-900/90 rounded-2xl border border-zinc-800 p-6 space-y-4 shadow-xl">
-              <div className="flex items-center justify-between pb-3 border-b border-zinc-800 text-xs">
-                <span className="font-mono text-amber-400 uppercase tracking-wider font-semibold">
-                  Mani Auto Consulting
-                </span>
-                <span className="font-mono text-zinc-400">ESTD. PAIYUR</span>
-              </div>
-
-              <div className="space-y-2">
-                <h3 className="text-lg font-bold text-white tracking-tight">
-                  Direct Showroom Inspection
-                </h3>
-                <p className="text-zinc-400 text-xs leading-relaxed">
-                  Every vehicle listed on this catalog is physically parked at our Paiyur facility. Buyers are encouraged to bring their trusted mechanic for engine and mechanical verification before finalizing.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3 pt-2">
-                <div className="p-3 rounded-xl bg-zinc-950/80 border border-zinc-800">
-                  <div className="text-[10px] font-mono text-zinc-500 uppercase">Proprietor</div>
-                  <div className="text-xs font-bold text-zinc-200 mt-0.5">M.V. Deena</div>
+            <div className="bg-zinc-900 rounded-2xl border border-zinc-800 p-5 sm:p-6 shadow-xl space-y-4">
+              <div className="flex items-center gap-4">
+                {/* Deena's Photo on pure white background container */}
+                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-white border border-zinc-700 overflow-hidden shrink-0 shadow-md flex items-center justify-center">
+                  <img
+                    src="./deena_white_bg.png"
+                    alt="M.V. Deena - Mani Auto Consulting"
+                    className="w-full h-full object-cover object-top"
+                  />
                 </div>
-                <div className="p-3 rounded-xl bg-zinc-950/80 border border-zinc-800">
-                  <div className="text-[10px] font-mono text-zinc-500 uppercase">Location</div>
-                  <div className="text-xs font-bold text-zinc-200 mt-0.5">Paiyur, NH 44</div>
+                <div className="space-y-1">
+                  <div className="text-[10px] font-mono text-amber-400 uppercase tracking-wider font-semibold">
+                    Proprietor &bull; Direct Dealer Desk
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                    M.V. Deena
+                  </h3>
+                  <p className="text-zinc-400 text-xs">
+                    Mani Auto Consulting &bull; Paiyur Showroom
+                  </p>
+                  <div className="pt-1 flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
+                    <span className="text-[11px] font-mono text-zinc-300">Available for Inspections</span>
+                  </div>
                 </div>
               </div>
 
-              <div className="pt-2">
-                <button
-                  onClick={onScrollToVehicles}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-zinc-100 hover:bg-white text-zinc-900 font-bold text-xs transition active:scale-[0.98]"
+              <div className="p-3.5 rounded-xl bg-zinc-950/80 border border-zinc-800 text-xs text-zinc-300 leading-relaxed">
+                &ldquo;Every vehicle on this catalog is physically parked at our Paiyur facility on NH 44. Feel free to visit, inspect original RC documents, and test drive with your mechanic.&rdquo;
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 pt-1">
+                <a
+                  href="tel:+917868882003"
+                  className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-semibold border border-zinc-700 transition"
                 >
-                  <span>Browse Current Inventory ({totalAvailable} Units)</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                  <span>Call M.V. Deena</span>
+                </a>
+                <a
+                  href="https://wa.me/917868882003?text=Hello%20M.V.%20Deena,%20I%20am%20inquiring%20about%20vehicles%20available%20at%20Mani%20Auto%20Consulting."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition"
+                >
+                  <span>WhatsApp Desk</span>
+                </a>
               </div>
             </div>
           </div>

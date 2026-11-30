@@ -47,9 +47,18 @@ export const ShowroomLocation: React.FC = () => {
             </div>
 
             <div className="pt-4 border-t border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <div className="text-[11px] font-mono text-zinc-400 uppercase">Direct Contact (Proprietor)</div>
-                <div className="text-sm font-bold text-white mt-0.5">M.V. Deena: +91 78688 82003</div>
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-lg bg-white border border-zinc-700 overflow-hidden shrink-0 shadow-sm flex items-center justify-center">
+                  <img
+                    src="./deena_white_bg.png"
+                    alt="M.V. Deena"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div>
+                  <div className="text-[11px] font-mono text-zinc-400 uppercase">Direct Contact (Proprietor)</div>
+                  <div className="text-sm font-bold text-white mt-0.5">M.V. Deena: +91 78688 82003</div>
+                </div>
               </div>
 
               <div className="flex items-center gap-2">
