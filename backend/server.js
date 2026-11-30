@@ -10,6 +10,7 @@ const customerRoutes = require('./routes/customerRoutes');
 const serviceRoutes = require('./routes/serviceRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const reportRoutes = require('./routes/reportRoutes');
+const publicRoutes = require('./routes/publicRoutes');
 const aiRoutes = require('./routes/aiRoutes');
 
 const app = express();
@@ -44,6 +45,7 @@ app.use('/api/customers', customerRoutes);
 app.use('/api/services', serviceRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/reports', reportRoutes);
+app.use('/api/public', publicRoutes);
 app.use('/api/ai', aiRoutes);
 
 // Global Error Handler

@@ -70,3 +70,7 @@ yarn-error.log*
 */.DS_Store
 **/.DS_Store
 Thumbs.db
+
+# Website build
+website/dist/
+dist/
