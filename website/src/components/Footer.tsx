@@ -20,7 +20,7 @@ export const Footer: React.FC = () => {
             <div className="space-y-1.5 text-xs">
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-amber-400" />
-                <a href="tel:+919442211279" className="hover:text-white transition font-mono">+91 94422 11279 (M.V. Deena)</a>
+                <a href="tel:+917868882003" className="hover:text-white transition font-mono">+91 78688 82003 (M.V. Deena)</a>
               </div>
               <div className="flex items-start gap-2 text-zinc-400">
                 <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />

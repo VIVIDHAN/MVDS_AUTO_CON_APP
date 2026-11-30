@@ -21,8 +21,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onScrollToVehicles, onScrollToLo
           <div className="hidden sm:flex items-center gap-4 text-zinc-400 shrink-0">
             <span>Direct Dealer Desk: <strong>M.V. Deena</strong></span>
             <span>&bull;</span>
-            <a href="tel:+919442211279" className="text-zinc-200 hover:text-amber-400 font-bold transition">
-              +91 94422 11279
+            <a href="tel:+917868882003" className="text-zinc-200 hover:text-amber-400 font-bold transition">
+              +91 78688 82003
             </a>
           </div>
         </div>
@@ -72,15 +72,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onScrollToVehicles, onScrollToLo
             <div className="h-4 w-px bg-zinc-800" />
 
             <a 
-              href="tel:+919442211279"
+              href="tel:+917868882003"
               className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-mono font-medium border border-zinc-800 transition"
             >
               <Phone className="w-3.5 h-3.5 text-amber-400" />
-              <span>+91 94422 11279</span>
+              <span>+91 78688 82003</span>
             </a>
 
             <a 
-              href="https://wa.me/919442211279?text=Hello%20Mani%20Auto%20Consulting,%20I%20am%20inquiring%20about%20vehicles%20available%20at%20your%20Paiyur%20showroom."
+              href="https://wa.me/917868882003?text=Hello%20Mani%20Auto%20Consulting,%20I%20am%20inquiring%20about%20vehicles%20available%20at%20your%20Paiyur%20showroom."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition active:scale-95"
@@ -93,7 +93,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onScrollToVehicles, onScrollToLo
           {/* Mobile Menu Toggle */}
           <div className="flex md:hidden items-center gap-2">
             <a 
-              href="tel:+919442211279"
+              href="tel:+917868882003"
               className="p-2 rounded-lg bg-zinc-900 text-amber-400 border border-zinc-800"
               aria-label="Call Dealer"
             >
@@ -127,7 +127,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onScrollToVehicles, onScrollToLo
           </button>
           <div className="pt-2 border-t border-zinc-800 grid grid-cols-2 gap-2">
             <a 
-              href="https://wa.me/919442211279"
+              href="https://wa.me/917868882003"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 py-2.5 bg-emerald-600 rounded-lg text-white font-semibold text-xs"
@@ -136,7 +136,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onScrollToVehicles, onScrollToLo
               <span>WhatsApp</span>
             </a>
             <a 
-              href="tel:+919442211279"
+              href="tel:+917868882003"
               className="flex items-center justify-center gap-2 py-2.5 bg-zinc-900 rounded-lg text-amber-400 font-semibold text-xs border border-zinc-800"
             >
               <Phone className="w-4 h-4" />

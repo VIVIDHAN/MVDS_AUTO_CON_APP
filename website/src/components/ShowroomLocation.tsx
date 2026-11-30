@@ -49,7 +49,7 @@ export const ShowroomLocation: React.FC = () => {
             <div className="pt-4 border-t border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="text-[11px] font-mono text-zinc-400 uppercase">Direct Contact (Proprietor)</div>
-                <div className="text-sm font-bold text-white mt-0.5">M.V. Deena: +91 94422 11279</div>
+                <div className="text-sm font-bold text-white mt-0.5">M.V. Deena: +91 78688 82003</div>
               </div>
 
               <div className="flex items-center gap-2">
@@ -64,7 +64,7 @@ export const ShowroomLocation: React.FC = () => {
                 </a>
 
                 <a
-                  href="https://wa.me/919442211279?text=Hello%20M.V.%20Deena,%20please%20share%20the%20exact%20showroom%20location%20pin%20for%20Mani%20Auto%20Consulting%20in%20Paiyur."
+                  href="https://wa.me/917868882003?text=Hello%20M.V.%20Deena,%20please%20share%20the%20exact%20showroom%20location%20pin%20for%20Mani%20Auto%20Consulting%20in%20Paiyur."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition"
@@ -99,7 +99,7 @@ export const ShowroomLocation: React.FC = () => {
             </ul>
 
             <div className="pt-2 text-[11px] text-zinc-400 font-mono">
-              For staging a specific car or tractor before your visit, call <strong>+91 94422 11279</strong>.
+              For staging a specific car or tractor before your visit, call <strong>+91 78688 82003</strong>.
             </div>
           </div>
         </div>

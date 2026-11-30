@@ -168,7 +168,7 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, onOpenDetails
 
           <div className="grid grid-cols-2 gap-2">
             <a
-              href={`https://wa.me/919442211279?text=${whatsappText}`}
+              href={`https://wa.me/917868882003?text=${whatsappText}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs shadow-sm transition active:scale-95"
@@ -178,7 +178,7 @@ export const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, onOpenDetails
             </a>
 
             <a
-              href="tel:+919442211279"
+              href="tel:+917868882003"
               className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-100 font-semibold text-xs transition active:scale-95"
             >
               <Phone className="w-3.5 h-3.5 text-amber-400" />

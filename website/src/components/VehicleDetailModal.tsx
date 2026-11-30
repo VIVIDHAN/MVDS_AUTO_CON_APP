@@ -181,7 +181,7 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({ vehicle,
           {/* Action CTAs */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <a
-              href={`https://wa.me/919442211279?text=${whatsappText}`}
+              href={`https://wa.me/917868882003?text=${whatsappText}`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm transition active:scale-95"
@@ -191,11 +191,11 @@ export const VehicleDetailModal: React.FC<VehicleDetailModalProps> = ({ vehicle,
             </a>
 
             <a
-              href="tel:+919442211279"
+              href="tel:+917868882003"
               className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-100 font-bold text-xs transition active:scale-95"
             >
               <Phone className="w-4 h-4 text-amber-400" />
-              <span>Call +91 94422 11279</span>
+              <span>Call +91 78688 82003</span>
             </a>
           </div>
         </div>

@@ -241,8 +241,8 @@ export const publicClient = {
         dealership: {
           name: 'Mani Auto Consulting (MVDS)',
           proprietor: 'M.V. Deena',
-          phone: '+919442211279',
-          whatsapp: '919442211279',
+          phone: '+917868882003',
+          whatsapp: '917868882003',
           address: 'Dharmapuri - Krishnagiri National Highway, Paiyur, Tamil Nadu',
           operating_hours: 'Monday – Sunday: 8:00 AM – 9:00 PM',
           services: [
