@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Phone, MessageCircle, MapPin, Menu, X, ShieldCheck } from 'lucide-react';
+import { Phone, MessageCircle, MapPin, Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   onScrollToVehicles: () => void;
@@ -10,56 +10,70 @@ export const Navbar: React.FC<NavbarProps> = ({ onScrollToVehicles, onScrollToLo
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 text-white">
-      {/* Top Banner Notice */}
-      <div className="bg-gradient-to-r from-amber-600 via-brand-600 to-amber-700 text-white text-xs py-1.5 px-4 text-center font-medium flex items-center justify-center gap-2">
-        <ShieldCheck className="w-4 h-4 text-amber-200" />
-        <span>Direct Dealership Showroom &bull; 100% Clear Documents &bull; Paiyur, Dharmapuri NH</span>
+    <header className="sticky top-0 z-40 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-800/80 text-zinc-100">
+      {/* Sub-header status bar */}
+      <div className="bg-zinc-900 border-b border-zinc-800 text-[11px] text-zinc-400 py-1.5 px-4 font-mono">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+          <div className="flex items-center gap-2 truncate">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block shrink-0" />
+            <span className="truncate">Paiyur Showroom &bull; NH 44 &bull; Open 8:00 AM – 9:00 PM</span>
+          </div>
+          <div className="hidden sm:flex items-center gap-4 text-zinc-400 shrink-0">
+            <span>Direct Dealer Desk: <strong>M.V. Deena</strong></span>
+            <span>&bull;</span>
+            <a href="tel:+919442211279" className="text-zinc-200 hover:text-amber-400 font-bold transition">
+              +91 94422 11279
+            </a>
+          </div>
+        </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20">
-          {/* Brand Logo & Title */}
-          <div className="flex items-center gap-3 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-300 p-0.5 shadow-lg shadow-amber-500/20 flex items-center justify-center">
-              <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center text-amber-400 font-display font-black text-xl sm:text-2xl tracking-tighter">
-                M
-              </div>
+        <div className="flex items-center justify-between h-16 sm:h-18">
+          {/* Brand Logo & Name */}
+          <div 
+            className="flex items-center gap-2.5 sm:gap-3 cursor-pointer select-none" 
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          >
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-zinc-900 border border-zinc-700/80 flex items-center justify-center font-display font-black text-amber-400 text-base sm:text-lg shadow-sm shrink-0">
+              M
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="font-display font-extrabold text-lg sm:text-2xl tracking-wider text-white">
-                  MANI <span className="text-amber-400">AUTO</span>
+              <div className="flex items-center gap-1.5">
+                <span className="font-display font-bold text-sm sm:text-lg tracking-wide text-zinc-100">
+                  MANI AUTO <span className="text-amber-400 font-semibold">CONSULTING</span>
                 </span>
-                <span className="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono font-bold bg-amber-400/10 text-amber-300 border border-amber-400/30 rounded">
+                <span className="text-[9px] font-mono px-1 py-0.5 rounded bg-zinc-800 text-zinc-400 border border-zinc-700">
                   MVDS
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 font-medium tracking-wide flex items-center gap-1">
-                <MapPin className="w-3 h-3 text-amber-400 shrink-0" />
-                Paiyur, Dharmapuri – Krishnagiri NH
+              <p className="text-[10px] sm:text-[11px] text-zinc-400 font-sans flex items-center gap-1">
+                <MapPin className="w-3 h-3 text-amber-500/80 shrink-0" />
+                Paiyur Showroom &bull; Pre-Owned Stock
               </p>
             </div>
           </div>
 
-          {/* Desktop Nav Actions */}
-          <nav className="hidden md:flex items-center gap-6">
+          {/* Desktop Actions */}
+          <div className="hidden md:flex items-center gap-5">
             <button 
               onClick={onScrollToVehicles}
-              className="text-sm font-semibold text-slate-300 hover:text-amber-400 transition-colors"
+              className="text-xs font-semibold text-zinc-300 hover:text-zinc-100 transition-colors"
             >
-              Browse Stock
+              Showroom Inventory
             </button>
             <button 
               onClick={onScrollToLocation}
-              className="text-sm font-semibold text-slate-300 hover:text-amber-400 transition-colors"
+              className="text-xs font-semibold text-zinc-300 hover:text-zinc-100 transition-colors"
             >
-              Visit Showroom
+              Directions &amp; Location
             </button>
             
+            <div className="h-4 w-px bg-zinc-800" />
+
             <a 
               href="tel:+919442211279"
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition"
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-mono font-medium border border-zinc-800 transition"
             >
               <Phone className="w-3.5 h-3.5 text-amber-400" />
               <span>+91 94422 11279</span>
@@ -69,28 +83,28 @@ export const Navbar: React.FC<NavbarProps> = ({ onScrollToVehicles, onScrollToLo
               href="https://wa.me/919442211279?text=Hello%20Mani%20Auto%20Consulting,%20I%20am%20inquiring%20about%20vehicles%20available%20at%20your%20Paiyur%20showroom."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md shadow-emerald-600/30 transition transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition active:scale-95"
             >
-              <MessageCircle className="w-4 h-4" />
+              <MessageCircle className="w-3.5 h-3.5" />
               <span>WhatsApp Chat</span>
             </a>
-          </nav>
+          </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Toggle */}
           <div className="flex md:hidden items-center gap-2">
             <a 
               href="tel:+919442211279"
-              className="p-2 rounded-lg bg-slate-800 text-amber-400"
+              className="p-2 rounded-lg bg-zinc-900 text-amber-400 border border-zinc-800"
               aria-label="Call Dealer"
             >
-              <Phone className="w-5 h-5" />
+              <Phone className="w-4 h-4" />
             </a>
             <button 
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg bg-slate-800 text-slate-300"
+              className="p-2 rounded-lg bg-zinc-900 text-zinc-300 border border-zinc-800"
               aria-label="Toggle Menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
@@ -98,35 +112,35 @@ export const Navbar: React.FC<NavbarProps> = ({ onScrollToVehicles, onScrollToLo
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-slate-950 border-b border-slate-800 px-4 pt-3 pb-6 space-y-3 animate-fade-in">
+        <div className="md:hidden bg-zinc-950 border-b border-zinc-800 px-4 py-4 space-y-3">
           <button 
             onClick={() => { onScrollToVehicles(); setMobileMenuOpen(false); }}
-            className="w-full text-left py-2.5 px-3 rounded-lg text-slate-200 font-semibold hover:bg-slate-900"
+            className="w-full text-left py-2 px-3 rounded-lg text-zinc-200 text-sm font-medium hover:bg-zinc-900"
           >
-            🚗 Browse Available Vehicles
+            Showroom Inventory
           </button>
           <button 
             onClick={() => { onScrollToLocation(); setMobileMenuOpen(false); }}
-            className="w-full text-left py-2.5 px-3 rounded-lg text-slate-200 font-semibold hover:bg-slate-900"
+            className="w-full text-left py-2 px-3 rounded-lg text-zinc-200 text-sm font-medium hover:bg-zinc-900"
           >
-            📍 Showroom Location & Map
+            Location &amp; Showroom Directions
           </button>
-          <div className="pt-2 border-t border-slate-800 flex flex-col gap-2">
+          <div className="pt-2 border-t border-zinc-800 grid grid-cols-2 gap-2">
             <a 
               href="https://wa.me/919442211279"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 py-3 bg-emerald-600 rounded-lg text-white font-bold text-sm shadow-md"
+              className="flex items-center justify-center gap-2 py-2.5 bg-emerald-600 rounded-lg text-white font-semibold text-xs"
             >
-              <MessageCircle className="w-5 h-5" />
-              <span>Connect on WhatsApp</span>
+              <MessageCircle className="w-4 h-4" />
+              <span>WhatsApp</span>
             </a>
             <a 
               href="tel:+919442211279"
-              className="flex items-center justify-center gap-2 py-3 bg-slate-800 rounded-lg text-slate-200 font-semibold text-sm border border-slate-700"
+              className="flex items-center justify-center gap-2 py-2.5 bg-zinc-900 rounded-lg text-amber-400 font-semibold text-xs border border-zinc-800"
             >
-              <Phone className="w-4 h-4 text-amber-400" />
-              <span>Call +91 94422 11279 (M.V. Deena)</span>
+              <Phone className="w-4 h-4" />
+              <span>Call Dealer</span>
             </a>
           </div>
         </div>

@@ -92,7 +92,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="min-h-screen flex flex-col bg-zinc-50 text-zinc-900 font-sans">
       {/* Navigation */}
       <Navbar
         onScrollToVehicles={scrollToVehicles}
@@ -104,6 +104,7 @@ export const App: React.FC = () => {
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         totalAvailable={vehicles.length}
+        onScrollToVehicles={scrollToVehicles}
       />
 
       {/* Interactive Category Filter Bar */}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Car, Truck, Wrench, Bike, Layers, ArrowUpDown } from 'lucide-react';
+import { ArrowUpDown } from 'lucide-react';
 
 interface CategoryFilterProps {
   selectedCategory: string;
@@ -10,11 +10,11 @@ interface CategoryFilterProps {
 }
 
 const CATEGORIES = [
-  { id: 'ALL', label: 'All Inventory', icon: Layers },
-  { id: 'Cars', label: 'Cars & Hatchbacks', icon: Car },
-  { id: 'Pickup', label: 'Commercial & Pickups', icon: Truck },
-  { id: 'Tractors', label: 'Tractors & Agriculture', icon: Wrench },
-  { id: 'Two Wheelers', label: 'Bikes & Two-Wheelers', icon: Bike },
+  { id: 'ALL', label: 'All Inventory' },
+  { id: 'Cars', label: 'Cars & Hatchbacks' },
+  { id: 'Pickup', label: 'Pickups & Commercial' },
+  { id: 'Tractors', label: 'Tractors & Farm' },
+  { id: 'Two Wheelers', label: 'Motorcycles & Bikes' },
 ];
 
 export const CategoryFilter: React.FC<CategoryFilterProps> = ({
@@ -25,43 +25,41 @@ export const CategoryFilter: React.FC<CategoryFilterProps> = ({
   totalFiltered,
 }) => {
   return (
-    <div className="bg-white border-b border-slate-200 sticky top-16 sm:top-20 z-30 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+    <div className="bg-white border-b border-zinc-200 sticky top-16 z-30 shadow-sm">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-          {/* Category Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 scrollbar-none">
+          {/* Category Tabs */}
+          <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 scrollbar-none">
             {CATEGORIES.map((cat) => {
-              const Icon = cat.icon;
               const isSelected = selectedCategory === cat.id;
               return (
                 <button
                   key={cat.id}
                   onClick={() => onSelectCategory(cat.id)}
-                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                  className={`px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
                     isSelected
-                      ? 'bg-slate-900 text-amber-400 shadow-md shadow-slate-900/10 scale-[1.02]'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
+                      ? 'bg-zinc-900 text-white shadow-sm'
+                      : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 hover:text-zinc-900'
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-amber-400' : 'text-slate-500'}`} />
-                  <span>{cat.label}</span>
+                  {cat.label}
                 </button>
               );
             })}
           </div>
 
-          {/* Sort & Count Header */}
+          {/* Right Side: Total Count & Sort */}
           <div className="flex items-center justify-between w-full sm:w-auto gap-4 text-xs">
-            <span className="text-slate-500 font-medium">
-              Showing <strong className="text-slate-900 font-bold">{totalFiltered}</strong> vehicle{totalFiltered !== 1 ? 's' : ''}
+            <span className="text-zinc-500 font-mono">
+              <strong className="text-zinc-900 font-bold">{totalFiltered}</strong> vehicles
             </span>
 
-            <div className="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
-              <ArrowUpDown className="w-3.5 h-3.5 text-slate-500" />
+            <div className="flex items-center gap-1.5 bg-zinc-100 px-3 py-1.5 rounded-lg border border-zinc-200">
+              <ArrowUpDown className="w-3.5 h-3.5 text-zinc-400" />
               <select
                 value={selectedSort}
                 onChange={(e) => onSelectSort(e.target.value)}
-                className="bg-transparent text-slate-700 font-semibold outline-none cursor-pointer"
+                className="bg-transparent text-zinc-700 font-medium outline-none cursor-pointer text-xs"
               >
                 <option value="featured">Featured First</option>
                 <option value="price_asc">Price: Low to High</option>
