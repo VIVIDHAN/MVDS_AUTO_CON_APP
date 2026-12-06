@@ -45,12 +45,16 @@ async function ensureBillingTables() {
 }
 
 /**
- * Enforces subscription lock ONLY for Play Store v2+ clients sending header `x-mvds-billing-v2: 1`.
- * Existing installed APK clients without this header remain 100% unaffected.
+ * Blocks legacy APK clients (missing `x-mvds-billing-v2: 1`) with HTTP 426 so they update to mvds-latest.apk.
+ * New APK/Play Store clients sending `x-mvds-billing-v2: 1` are checked against `subscriptions`.
  */
 async function subscriptionGuard(req, res, next) {
   if (req.headers['x-mvds-billing-v2'] !== '1') {
-    return next();
+    return res.status(426).json({
+      success: false,
+      update_required: true,
+      message: 'App update required. Please install the latest MVDS APK from https://lytic.co.in/mvds-latest.apk to continue.'
+    });
   }
 
   try {
