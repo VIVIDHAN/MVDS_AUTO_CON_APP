@@ -4,6 +4,11 @@ import { User, Vehicle, Customer, ServiceRecord, DashboardStats, ReportAnalytics
 
 let authToken: string | null = null;
 let currentUser: User | null = null;
+let subscriptionLockListener: ((sub: any) => void) | null = null;
+
+export const setSubscriptionLockListener = (cb: ((sub: any) => void) | null) => {
+  subscriptionLockListener = cb;
+};
 
 const STORAGE_KEY_TOKEN = '@mvds_auth_token';
 const STORAGE_KEY_USER = '@mvds_auth_user';
@@ -48,6 +53,7 @@ export const getCurrentUser = () => currentUser;
 async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
+    'x-mvds-billing-v2': '1',
     ...(options.headers as Record<string, string> || {})
   };
 
@@ -62,6 +68,9 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
   });
 
   const data = await response.json();
+  if (response.status === 402 && subscriptionLockListener) {
+    subscriptionLockListener(data.subscription || null);
+  }
   if (!response.ok) {
     throw new Error(data.message || `Request failed with status ${response.status}`);
   }
@@ -226,5 +235,23 @@ export const api = {
   },
   askAiAdvisor: async (question: string): Promise<{ success: boolean; advisor: any }> => {
     return request<{ success: boolean; advisor: any }>('/ai/advisor', { method: 'POST', body: JSON.stringify({ question }) });
+  },
+
+  // Subscription & Usage Billing
+  getBillingStatus: async (): Promise<{
+    success: boolean;
+    locked: boolean;
+    subscription: any;
+    next_usage_estimate?: any;
+  }> => {
+    return request('/billing/status');
+  },
+  createBillingOrder: async (): Promise<{
+    success: boolean;
+    order_id: string;
+    amount: number;
+    checkout_url: string;
+  }> => {
+    return request('/billing/create-order', { method: 'POST' });
   }
 };

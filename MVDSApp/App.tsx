@@ -10,9 +10,10 @@ import {
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from './src/theme/colors';
 import { User, Vehicle } from './src/types';
-import { setAuthToken, loadStoredSession } from './src/api/client';
+import { setAuthToken, loadStoredSession, api, setSubscriptionLockListener } from './src/api/client';
 import { SplashScreen } from './src/screens/SplashScreen';
 import { LoginScreen } from './src/screens/LoginScreen';
+import { SubscriptionLockScreen } from './src/screens/SubscriptionLockScreen';
 import { DashboardScreen } from './src/screens/DashboardScreen';
 import { VehiclesScreen } from './src/screens/VehiclesScreen';
 import { VehicleDetailScreen } from './src/screens/VehicleDetailScreen';
@@ -31,6 +32,8 @@ function MainApp(): React.JSX.Element {
   const [showSplash, setShowSplash] = useState(true);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [checkingSession, setCheckingSession] = useState(true);
+  const [subscriptionLocked, setSubscriptionLocked] = useState(false);
+  const [lockedSubInfo, setLockedSubInfo] = useState<any>(null);
 
   // Tab & Sub-screen navigation states
   const [activeTab, setActiveTab] = useState<TabKey>('dashboard');
@@ -41,11 +44,22 @@ function MainApp(): React.JSX.Element {
 
   // Check persistent session from AsyncStorage on startup
   useEffect(() => {
+    setSubscriptionLockListener((sub) => {
+      setLockedSubInfo(sub);
+      setSubscriptionLocked(true);
+    });
     async function restoreAuth() {
       try {
         const stored = await loadStoredSession();
         if (stored.token && stored.user) {
           setCurrentUser(stored.user);
+          try {
+            const b = await api.getBillingStatus();
+            if (b.locked) {
+              setLockedSubInfo(b.subscription);
+              setSubscriptionLocked(true);
+            }
+          } catch {}
         }
       } catch (err) {
         console.warn('Session check failed:', err);
@@ -54,6 +68,7 @@ function MainApp(): React.JSX.Element {
       }
     }
     restoreAuth();
+    return () => setSubscriptionLockListener(null);
   }, []);
 
   // 1. Splash Screen
@@ -74,9 +89,33 @@ function MainApp(): React.JSX.Element {
   if (!currentUser) {
     return (
       <LoginScreen
-        onLoginSuccess={(user) => {
+        onLoginSuccess={async (user) => {
           setCurrentUser(user);
           setActiveTab('dashboard');
+          try {
+            const b = await api.getBillingStatus();
+            if (b.locked) {
+              setLockedSubInfo(b.subscription);
+              setSubscriptionLocked(true);
+            } else {
+              setSubscriptionLocked(false);
+            }
+          } catch {}
+        }}
+      />
+    );
+  }
+
+  // 2b. Subscription Paywall Gate (Only for Play Store v2+ build)
+  if (subscriptionLocked) {
+    return (
+      <SubscriptionLockScreen
+        initialSubscription={lockedSubInfo}
+        onUnlocked={() => setSubscriptionLocked(false)}
+        onLogout={async () => {
+          await setAuthToken(null, null);
+          setCurrentUser(null);
+          setSubscriptionLocked(false);
         }}
       />
     );

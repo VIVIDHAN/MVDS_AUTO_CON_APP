@@ -25,8 +25,8 @@ interface LoginScreenProps {
 
 export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
   const insets = useSafeAreaInsets();
-  const [phone, setPhone] = useState('7868882003');
-  const [password, setPassword] = useState('MVDS@123');
+  const [phone, setPhone] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -97,12 +97,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
       friction: 4,
       useNativeDriver: true
     }).start();
-  };
-
-  const fillDealerCredentials = () => {
-    setPhone('7868882003');
-    setPassword('MVDS@123');
-    setErrorMessage(null);
   };
 
   const handleLogin = async () => {
@@ -270,20 +264,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
                 )}
               </TouchableOpacity>
             </Animated.View>
-
-            {/* Auto-Fill Credentials Chip */}
-            <TouchableOpacity
-              style={styles.demoFillChip}
-              onPress={fillDealerCredentials}
-              activeOpacity={0.7}
-            >
-              <View style={styles.demoDot} />
-              <Text style={styles.demoFillText}>
-                Official Login:{' '}
-                <Text style={styles.demoFillBold}>7868882003</Text> /{' '}
-                <Text style={styles.demoFillBold}>MVDS@123</Text> (Tap to Fill)
-              </Text>
-            </TouchableOpacity>
 
             {/* Trust and Verification Ribbon */}
             <View style={styles.trustRibbon}>

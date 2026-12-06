@@ -12,6 +12,8 @@ const dashboardRoutes = require('./routes/dashboardRoutes');
 const reportRoutes = require('./routes/reportRoutes');
 const publicRoutes = require('./routes/publicRoutes');
 const aiRoutes = require('./routes/aiRoutes');
+const billingRoutes = require('./routes/billingRoutes');
+const { subscriptionGuard } = require('./middleware/subscriptionGuard');
 
 const app = express();
 const PORT = process.env.PORT || 5001;
@@ -40,13 +42,14 @@ app.get('/api/health', (req, res) => {
 
 // API Routes
 app.use('/api/auth', authRoutes);
-app.use('/api/vehicles', vehicleRoutes);
-app.use('/api/customers', customerRoutes);
-app.use('/api/services', serviceRoutes);
-app.use('/api/dashboard', dashboardRoutes);
-app.use('/api/reports', reportRoutes);
+app.use('/api/billing', billingRoutes);
+app.use('/api/vehicles', subscriptionGuard, vehicleRoutes);
+app.use('/api/customers', subscriptionGuard, customerRoutes);
+app.use('/api/services', subscriptionGuard, serviceRoutes);
+app.use('/api/dashboard', subscriptionGuard, dashboardRoutes);
+app.use('/api/reports', subscriptionGuard, reportRoutes);
 app.use('/api/public', publicRoutes);
-app.use('/api/ai', aiRoutes);
+app.use('/api/ai', subscriptionGuard, aiRoutes);
 
 // Global Error Handler
 app.use((err, req, res, next) => {
