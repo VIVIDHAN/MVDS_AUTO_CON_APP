@@ -176,10 +176,10 @@ exports.renderCheckoutPage = async (req, res) => {
 </head>
 <body>
   <div class="card">
-    <h2 style="margin:0 0 6px;">LYTIC · MVDS Server Bill</h2>
+    <h2 style="margin:0 0 6px;">LYTIC · MVDS Lifetime Activation</h2>
     <p style="color:#475569;font-size:13.5px;margin:0;">Mani Auto Consulting</p>
     <div class="amt">₹${Number(payment.amount).toFixed(2)}</div>
-    <p id="statusMsg" style="font-size:13px;color:#475569;margin-bottom:16px;">Click below to complete UPI / Card payment and unlock MVDS.</p>
+    <p id="statusMsg" style="font-size:13px;color:#475569;margin-bottom:16px;">One-time lifetime activation (no monthly charges). Click below to complete UPI / Card payment.</p>
     <button id="payBtn" onclick="openPay()">Pay ₹${Number(payment.amount).toFixed(2)} Now</button>
   </div>
   <script>
@@ -189,7 +189,7 @@ exports.renderCheckoutPage = async (req, res) => {
         amount: "${amountPaise}",
         currency: "INR",
         name: "LYTIC Technologies",
-        description: "MVDS Cloud Server & Usage Bill",
+        description: "MVDS One-Time Lifetime Activation",
         order_id: "${orderId}",
         handler: async function (response) {
           document.getElementById('statusMsg').innerText = 'Verifying payment...';
@@ -242,19 +242,17 @@ exports.verifyPayment = async (req, res) => {
       [razorpay_payment_id, razorpay_signature, razorpay_order_id]
     );
 
-    const nextUsage = await calculateMonthlyUsageBill();
     await pool.query(
       `UPDATE subscriptions
        SET status = 'ACTIVE',
            from_date = CURDATE(),
-           to_date = DATE_ADD(CURDATE(), INTERVAL 30 DAY),
-           amount_due = ?,
-           usage_breakdown_json = ?
-       WHERE id = 1`,
-      [nextUsage.totalAmount, JSON.stringify(nextUsage.breakdown)]
+           to_date = '2099-12-31',
+           amount_due = 0.00,
+           usage_breakdown_json = NULL
+       WHERE id = 1`
     );
 
-    res.json({ success: true, message: 'Payment verified and MVDS subscription activated for 30 days!' });
+    res.json({ success: true, message: 'Payment verified and MVDS lifetime access activated!' });
   } catch (err) {
     console.error('verifyPayment error:', err);
     res.status(500).json({ success: false, message: err.message });

@@ -77,38 +77,21 @@ export function SubscriptionLockScreen({ initialSubscription, onUnlocked, onLogo
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.card}>
         <View style={styles.badge}>
-          <Text style={styles.badgeText}>SERVER MAINTENANCE DUE</Text>
+          <Text style={styles.badgeText}>ONE-TIME ACTIVATION DUE</Text>
         </View>
 
-        <Text style={styles.title}>Pay Server Maintenance to Continue Using MVDS</Text>
+        <Text style={styles.title}>Complete One-Time Activation to Use MVDS</Text>
         <Text style={styles.subtitle}>
-          Your cloud server, database &amp; photo storage billing cycle requires settlement to unlock live access.
+          One-time lifetime activation fee (₹1,299.00) — no monthly recurring charges. Pay once to unlock full access permanently.
         </Text>
 
         <View style={styles.amountBox}>
-          <Text style={styles.amountLabel}>AMOUNT DUE</Text>
+          <Text style={styles.amountLabel}>ONE-TIME AMOUNT DUE</Text>
           <Text style={styles.amountValue}>₹{amountDue}</Text>
-          {sub?.from_date && sub?.to_date && (
-            <Text style={styles.periodText}>
-              Previous Cycle: {sub.from_date} → {sub.to_date}
-            </Text>
-          )}
+          <Text style={styles.periodText}>
+            Lifetime Cloud Access • Zero Monthly Fees
+          </Text>
         </View>
-
-        {breakdown && breakdown.vehicles !== undefined && (
-          <View style={styles.breakdownBox}>
-            <Text style={styles.breakdownTitle}>Usage Summary</Text>
-            <Text style={styles.breakdownLine}>
-              • Vehicles Stored: {breakdown.vehicles} (₹{breakdown.vehicleCharge})
-            </Text>
-            <Text style={styles.breakdownLine}>
-              • Photo/RC Storage: {breakdown.storageMb} MB (₹{breakdown.storageCharge})
-            </Text>
-            <Text style={styles.breakdownLine}>
-              • Service Logs: {breakdown.serviceCount} (₹{breakdown.serviceCharge})
-            </Text>
-          </View>
-        )}
 
         {errorMsg ? <Text style={styles.errorText}>{errorMsg}</Text> : null}
 
