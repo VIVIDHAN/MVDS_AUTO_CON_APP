@@ -109,78 +109,9 @@ jobs:
   # =========================================================================
   # STAGE 3: Build & Package Android Mobile APK (GitHub 16GB Cloud Runner)
   # =========================================================================
-  build-apk:
-    name: Build & Package Android Release APK
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js 20
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: 'npm'
-          cache-dependency-path: 'MVDSApp/package-lock.json'
-
-      - name: Setup Java JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-
-      - name: Install Mobile Dependencies
-        run: |
-          cd MVDSApp
-          npm install --legacy-peer-deps
-
-      - name: Bundle React Native Assets & Compile Release APK
-        run: |
-          cd MVDSApp/android
-          chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
-
-          # Locate compiled release APK
-          APK_FILE=$(find app/build/outputs/apk/release -name "*.apk" 2>/dev/null | head -n 1)
-          if [ -z "$APK_FILE" ]; then
-            APK_FILE=$(find app/build/outputs/apk -name "*.apk" 2>/dev/null | head -n 1)
-          fi
-
-          if [ -n "$APK_FILE" ]; then
-            echo "Found compiled APK: $APK_FILE"
-            cp "$APK_FILE" ../../mvds-latest.apk
-            echo "APK_READY=true" >> $GITHUB_ENV
-          else
-            echo "No APK found!"
-            echo "APK_READY=false" >> $GITHUB_ENV
-          fi
-
-      - name: Upload APK as GitHub Release Artifact
-        if: env.APK_READY == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: mvds-latest-apk
-          path: mvds-latest.apk
-          retention-days: 14
-
-      - name: Deploy APK to Production Server Public Download Directory
-        if: env.APK_READY == 'true' && github.ref == 'refs/heads/main'
-        uses: appleboy/scp-action@v0.1.7
-        continue-on-error: true
-        with:
-          host: ${{ secrets.EC2_HOST || '3.108.146.201' }}
-          username: ${{ secrets.EC2_USER || 'ubuntu' }}
-          key: ${{ secrets.EC2_SSH_KEY }}
-          port: 22
-          source: "mvds-latest.apk"
-          target: "/var/www/mvds-downloads/"
-
-  # =========================================================================
-  # STAGE 4: Team Officer Notifications
-  # =========================================================================
   notify:
     name: Notify Team Officers
-    needs: [deploy-backend, deploy-website, build-apk]
+    needs: [deploy-backend, deploy-website]
     if: always()
     runs-on: ubuntu-latest
     steps:
