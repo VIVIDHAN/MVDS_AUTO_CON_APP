@@ -373,52 +373,50 @@ export const ReportsScreen: React.FC<ReportsScreenProps> = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8FAFC'
+    backgroundColor: '#FFFFFF'
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingVertical: 14,
     backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,
-    borderBottomColor: '#E2E8F0',
-    elevation: 2
+    borderBottomColor: '#EEEEEE'
   },
   headerTitleWrap: {
     flex: 1
   },
   headerSub: {
-    color: '#64748B',
-    fontSize: 9.5,
-    fontWeight: '800',
-    letterSpacing: 0.8
+    color: '#6B6B6B',
+    fontSize: 10.5,
+    fontWeight: '700',
+    letterSpacing: 0.4
   },
   headerTitle: {
-    color: '#0F172A',
-    fontSize: 16,
-    fontWeight: '900'
+    color: '#000000',
+    fontSize: 26,
+    fontWeight: '800',
+    letterSpacing: -0.5
   },
   headerLocation: {
-    color: '#94A3B8',
-    fontSize: 9.5,
-    marginTop: 1
+    color: '#6B6B6B',
+    fontSize: 11,
+    marginTop: 2
   },
   refreshBtn: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: '#F1F5F9',
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: '#F3F3F3',
     justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#CBD5E1'
+    alignItems: 'center'
   },
   refreshBtnText: {
     fontSize: 16,
-    color: '#2563EB',
-    fontWeight: '900'
+    color: '#000000',
+    fontWeight: '800'
   },
   scrollContent: {
     padding: 16,
@@ -440,25 +438,22 @@ const styles = StyleSheet.create({
   },
   filterPill: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
-    paddingVertical: 7,
-    borderRadius: 8,
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#E2E8F0'
+    backgroundColor: '#F3F3F3',
+    paddingVertical: 8,
+    borderRadius: 999,
+    alignItems: 'center'
   },
   filterPillActive: {
-    backgroundColor: '#2563EB',
-    borderColor: '#2563EB'
+    backgroundColor: '#000000'
   },
   filterPillText: {
-    color: '#64748B',
-    fontSize: 10,
-    fontWeight: '800'
+    color: '#545454',
+    fontSize: 11,
+    fontWeight: '700'
   },
   filterPillTextActive: {
     color: '#FFFFFF',
-    fontWeight: '900'
+    fontWeight: '800'
   },
   loaderWrap: {
     paddingVertical: 40,
@@ -471,15 +466,10 @@ const styles = StyleSheet.create({
     fontWeight: '700'
   },
   profitHeroCard: {
-    backgroundColor: '#0F172A',
+    backgroundColor: '#000000',
     borderRadius: 16,
-    padding: 16,
-    marginBottom: 14,
-    shadowColor: '#0F172A',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.25,
-    shadowRadius: 10,
-    elevation: 4
+    padding: 20,
+    marginBottom: 14
   },
   profitHeroTop: {
     flexDirection: 'row',
@@ -488,16 +478,16 @@ const styles = StyleSheet.create({
     marginBottom: 6
   },
   profitHeroSub: {
-    color: '#93C5FD',
+    color: '#A3A3A3',
     fontSize: 10,
-    fontWeight: '800',
+    fontWeight: '700',
     letterSpacing: 0.8
   },
   profitBadge: {
-    backgroundColor: '#059669',
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 6
+    backgroundColor: '#05944F',
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+    borderRadius: 999
   },
   profitBadgeText: {
     color: '#FFFFFF',

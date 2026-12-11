@@ -1,66 +1,66 @@
 export const colors = {
-  // Pure White & Light Surfaces
-  background: '#F8FAFC',        // Crisp Off-White Canvas
-  backgroundAlt: '#F1F5F9',     // Cool Light Grey
+  // Uber Base Surfaces — Pure White Canvas & Soft Light Gray Tiles
+  background: '#FFFFFF',        // Pure White Canvas (Uber Home/Services)
+  backgroundAlt: '#F3F3F3',     // Uber Soft Tile Surface
   surface: '#FFFFFF',           // Pure White Card
-  surfaceElevated: '#FFFFFF',   // Elevated Card with clean shadow
-  surfaceSubtle: '#F1F5F9',     // Inset Input & Pill Background
-  surfaceHighlight: 'rgba(37, 99, 235, 0.06)',
+  surfaceElevated: '#FFFFFF',   // Flat/Hairline Elevated Surface
+  surfaceSubtle: '#F3F3F3',     // Uber Input, Pill & Suggestion Tile Background
+  surfaceHighlight: 'rgba(0, 0, 0, 0.04)',
 
   // Borders & Dividers
-  border: '#E2E8F0',            // Subtle Light Slate Border
-  borderLight: '#CBD5E1',       // Medium Border
-  borderActive: '#2563EB',       // Active Royal Blue
-  borderGlass: 'rgba(37, 99, 235, 0.12)',
+  border: '#EEEEEE',            // Clean Uber Hairline Divider
+  borderLight: '#E2E2E2',       // Medium Hairline Border
+  borderActive: '#000000',       // Active Black Focus Border
+  borderGlass: 'rgba(0, 0, 0, 0.08)',
 
-  // Brand Royal Blue
-  primary: '#2563EB',          // Vibrant Royal Blue
-  primaryDark: '#1D4ED8',      // Deep Cobalt
-  primaryLight: '#3B82F6',     // Sky Accent
-  primaryMuted: 'rgba(37, 99, 235, 0.08)',
-  primaryGlow: 'rgba(37, 99, 235, 0.25)',
+  // Uber Primary Black & Brand Ink
+  primary: '#000000',          // Uber Pure Black Primary CTA & Active Icon
+  primaryDark: '#000000',      // Pure Black
+  primaryLight: '#276EF1',     // Uber Cobalt Accent (subtle links/info)
+  primaryMuted: '#F3F3F3',
+  primaryGlow: 'rgba(0, 0, 0, 0.10)',
 
-  // Brand Emerald Green (Profit, In-Stock, Active, Success)
-  accentGreen: '#059669',      // Deep Emerald Green
-  accentGreenLight: '#10B981', // Mint Green
-  accentGreenBg: '#ECFDF5',    // Soft Green Wash
-  accentGreenBorder: '#A7F3D0',// Light Green Border
-  accentGreenGlow: 'rgba(5, 150, 105, 0.2)',
+  // Uber Emerald Green (Promo, Active, Available, Profit)
+  accentGreen: '#05944F',      // Uber Promo / Positive Emerald
+  accentGreenLight: '#06C167', // Uber Eats Green
+  accentGreenBg: '#EAF7F0',    // Soft Emerald Tint
+  accentGreenBorder: '#B7E4CC',
+  accentGreenGlow: 'rgba(5, 148, 79, 0.16)',
 
-  // High-Contrast Modern Typography
-  text: '#0F172A',             // Default text
-  textPrimary: '#0F172A',      // Near-Black Deep Slate (Extremely crisp on white)
-  textSecondary: '#334155',    // Medium Dark Slate
-  textMuted: '#64748B',        // Muted Grey
-  textSubtle: '#94A3B8',       // Light Placeholder
-  textInverse: '#FFFFFF',      // Crisp White for buttons
-  textBlue: '#2563EB',
-  textGreen: '#059669',
+  // High-Contrast Uber Typography
+  text: '#000000',             // Default pure black
+  textPrimary: '#000000',      // Crisp Pure Black Headings & Primary Copy
+  textSecondary: '#545454',    // Uber Neutral Charcoal Secondary Copy
+  textMuted: '#6B6B6B',        // Uber Muted Grey (Inactive tabs, metadata)
+  textSubtle: '#8E8E93',       // Placeholder Grey
+  textInverse: '#FFFFFF',      // Crisp White on Black CTAs
+  textBlue: '#276EF1',
+  textGreen: '#05944F',
 
   // Status Colors (Vehicles & Workshop)
-  available: '#059669',        // In Stock (Green)
-  availableBg: '#ECFDF5',
-  availableBorder: '#A7F3D0',
+  available: '#05944F',        // In Stock (Uber Emerald)
+  availableBg: '#EAF7F0',
+  availableBorder: '#B7E4CC',
 
-  sold: '#2563EB',             // Sold (Royal Blue)
-  soldBg: '#EFF6FF',
-  soldBorder: '#BFDBFE',
+  sold: '#000000',             // Sold (Uber Black Badge)
+  soldBg: '#F3F3F3',
+  soldBorder: '#E2E2E2',
 
-  inService: '#0284C7',        // In Workshop (Ocean Blue)
-  inServiceBg: '#F0F9FF',
-  inServiceBorder: '#BAE6FD',
+  inService: '#276EF1',        // In Workshop (Uber Blue)
+  inServiceBg: '#EEF4FF',
+  inServiceBorder: '#C7DAFF',
 
-  booked: '#475569',           // Booked / Reserved (Cool Slate)
-  bookedBg: '#F1F5F9',
-  bookedBorder: '#CBD5E1',
+  booked: '#545454',           // Booked / Reserved (Charcoal)
+  bookedBg: '#F3F3F3',
+  bookedBorder: '#E2E2E2',
 
   // Alerts & Validation
-  danger: '#DC2626',
-  dangerBg: '#FEF2F2',
-  dangerBorder: '#FECACA',
-  success: '#059669',
+  danger: '#E11900',           // Uber Crimson Negative/Overdue
+  dangerBg: '#FFF0EE',
+  dangerBorder: '#FFCDC7',
+  success: '#05944F',
 
-  // Card Shadows
-  cardShadow: 'rgba(15, 23, 42, 0.06)',
-  overlay: 'rgba(15, 23, 42, 0.45)'
+  // Subtle Uber Card Elevation & Overlay
+  cardShadow: 'rgba(0, 0, 0, 0.06)',
+  overlay: 'rgba(0, 0, 0, 0.55)'
 };

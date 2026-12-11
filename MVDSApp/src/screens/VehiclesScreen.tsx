@@ -316,158 +316,150 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     paddingHorizontal: 16,
-    paddingTop: 48,
-    paddingBottom: 14,
-    backgroundColor: '#FFFFFF',
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border
+    paddingTop: 16,
+    paddingBottom: 12,
+    backgroundColor: '#FFFFFF'
   },
   headerCustomer: {
-    backgroundColor: '#F8FAFC',
-    borderBottomColor: colors.primary
+    backgroundColor: '#FFFFFF',
+    borderBottomWidth: 1,
+    borderBottomColor: '#EEEEEE'
   },
   headerTitleWrap: {
     flex: 1,
     marginRight: 10
   },
   headerSub: {
-    fontSize: 10,
-    fontWeight: '900',
-    color: colors.primary,
-    letterSpacing: 0.8
+    fontSize: 10.5,
+    fontWeight: '700',
+    color: '#6B6B6B',
+    letterSpacing: 0.4
   },
   headerTitle: {
-    fontSize: 20,
-    fontWeight: '900',
-    color: colors.text,
+    fontSize: 30,
+    fontWeight: '800',
+    color: '#000000',
+    letterSpacing: -0.6,
     marginTop: 1
   },
   headerLocation: {
-    fontSize: 10.5,
-    color: colors.textMuted,
+    fontSize: 12,
+    color: '#545454',
     marginTop: 2
   },
   headerActions: {
     alignItems: 'flex-end',
-    gap: 6
+    gap: 8
   },
   modeToggleBtn: {
-    backgroundColor: '#F1F5F9',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 6,
-    borderWidth: 1,
-    borderColor: colors.border
+    backgroundColor: '#F3F3F3',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 999
   },
   modeToggleBtnActive: {
-    backgroundColor: colors.available,
-    borderColor: colors.available
+    backgroundColor: '#05944F'
   },
   modeToggleText: {
-    fontSize: 10.5,
-    fontWeight: '800',
-    color: colors.text
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#000000'
   },
   modeToggleTextActive: {
     color: '#FFFFFF'
   },
   addButton: {
-    backgroundColor: colors.primary,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 8
+    backgroundColor: '#000000',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 999
   },
   addButtonText: {
-    color: colors.textInverse,
-    fontSize: 11.5,
-    fontWeight: '800'
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '700'
   },
   customerNoticeBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#ECFDF5',
+    backgroundColor: '#EAF7F0',
     paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(5,150,105,0.2)'
+    paddingVertical: 10
   },
   shieldDot: {
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: colors.available,
+    backgroundColor: '#05944F',
     marginRight: 8
   },
   customerNoticeText: {
-    fontSize: 10.5,
-    color: colors.available,
+    fontSize: 11.5,
+    color: '#05944F',
     fontWeight: '700',
     flex: 1
   },
   searchSection: {
     paddingHorizontal: 16,
-    paddingTop: 10,
-    paddingBottom: 4
+    paddingTop: 4,
+    paddingBottom: 8
   },
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.surface,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: colors.border,
-    paddingHorizontal: 12,
-    height: 42
+    backgroundColor: '#F3F3F3',
+    borderRadius: 999,
+    paddingHorizontal: 16,
+    height: 48
   },
   searchPrefix: {
-    fontSize: 9.5,
-    fontWeight: '900',
-    color: colors.primary,
-    marginRight: 8,
-    letterSpacing: 0.5
+    fontSize: 10,
+    fontWeight: '800',
+    color: '#000000',
+    marginRight: 10,
+    letterSpacing: 0.4
   },
   searchInput: {
     flex: 1,
-    fontSize: 12.5,
-    color: colors.text,
+    fontSize: 14,
+    fontWeight: '500',
+    color: '#000000',
     paddingVertical: 0
   },
   clearBtn: {
     padding: 4
   },
   clearSearch: {
-    fontSize: 11,
-    color: colors.textMuted,
+    fontSize: 12,
+    color: '#545454',
     fontWeight: '600'
   },
   categoryChipsSection: {
-    paddingTop: 8,
+    paddingTop: 6,
     paddingBottom: 4
   },
   categorySectionLabel: {
-    fontSize: 9.5,
-    fontWeight: '900',
-    color: colors.textMuted,
-    letterSpacing: 0.8,
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#545454',
+    letterSpacing: 0.3,
     paddingHorizontal: 16,
-    marginBottom: 6
+    marginBottom: 8
   },
   categoryScroll: {
     paddingHorizontal: 16,
-    gap: 6
+    gap: 8
   },
   categoryChip: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 8,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: colors.border
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 10,
+    backgroundColor: '#F3F3F3'
   },
   categoryChipSelected: {
-    backgroundColor: colors.primary,
+    backgroundColor: '#000000',
     borderColor: colors.primary
   },
   categoryChipText: {

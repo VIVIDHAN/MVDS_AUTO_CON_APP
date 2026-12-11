@@ -305,9 +305,9 @@ const styles = StyleSheet.create({
     fontWeight: '900'
   },
   regNumber: {
-    color: '#0F172A',
+    color: '#000000',
     fontSize: 12,
-    fontWeight: '900',
+    fontWeight: '800',
     letterSpacing: 0.6
   },
   yearBadge: {
@@ -341,12 +341,10 @@ const styles = StyleSheet.create({
   },
   priceMatrix: {
     flexDirection: 'row',
-    backgroundColor: '#F8FAFC',
-    borderRadius: 10,
-    paddingVertical: 10,
+    backgroundColor: '#F3F3F3',
+    borderRadius: 12,
+    paddingVertical: 11,
     paddingHorizontal: 8,
-    borderWidth: 1,
-    borderColor: colors.border,
     alignItems: 'center',
     marginBottom: 12
   },
@@ -452,11 +450,9 @@ const styles = StyleSheet.create({
     fontWeight: '900'
   },
   customerPriceBox: {
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F3F3F3',
     borderRadius: 12,
     padding: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(37,99,235,0.15)',
     marginTop: 4
   },
   customerPriceRow: {

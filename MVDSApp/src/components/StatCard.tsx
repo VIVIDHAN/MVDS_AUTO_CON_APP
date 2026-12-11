@@ -47,17 +47,10 @@ export const StatCard: React.FC<StatCardProps> = ({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#F3F3F3',
     borderRadius: 14,
-    padding: 14,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    marginBottom: 12,
-    shadowColor: '#0F172A',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.04,
-    shadowRadius: 8,
-    elevation: 2
+    padding: 16,
+    marginBottom: 12
   },
   headerRow: {
     flexDirection: 'row',
@@ -66,33 +59,33 @@ const styles = StyleSheet.create({
     marginBottom: 8
   },
   title: {
-    color: '#64748B',
-    fontSize: 10.5,
-    fontWeight: '800',
+    color: '#545454',
+    fontSize: 11,
+    fontWeight: '700',
     textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    letterSpacing: 0.4,
     flex: 1
   },
   badge: {
-    paddingHorizontal: 7,
-    paddingVertical: 2.5,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
     borderRadius: 6
   },
   badgeText: {
-    fontSize: 9.5,
+    fontSize: 10,
     fontWeight: '800',
-    letterSpacing: 0.3
+    letterSpacing: 0.2
   },
   value: {
-    color: '#0F172A',
-    fontSize: 20,
-    fontWeight: '900',
-    letterSpacing: -0.3,
-    marginBottom: 3
+    color: '#000000',
+    fontSize: 22,
+    fontWeight: '800',
+    letterSpacing: -0.4,
+    marginBottom: 4
   },
   subtitle: {
-    color: '#94A3B8',
-    fontSize: 11,
-    fontWeight: '600'
+    color: '#6B6B6B',
+    fontSize: 12,
+    fontWeight: '500'
   }
 });

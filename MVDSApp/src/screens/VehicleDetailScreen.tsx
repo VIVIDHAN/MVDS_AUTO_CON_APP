@@ -265,7 +265,7 @@ export const VehicleDetailScreen: React.FC<VehicleDetailScreenProps> = ({
                   borderRadius: 8,
                   overflow: 'hidden',
                   borderWidth: 2,
-                  borderColor: activeImageIndex === pIdx ? colors.primary : '#CBD5E1'
+                  borderColor: activeImageIndex === pIdx ? '#000000' : '#E2E2E2'
                 }}
               >
                 <Image source={{ uri: photo }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
@@ -308,38 +308,38 @@ export const VehicleDetailScreen: React.FC<VehicleDetailScreenProps> = ({
           <Text style={styles.cardHeader}>DOCUMENTATION & CONDITION CHECKLIST</Text>
           <View style={styles.specRow}>
             <Text style={styles.specLabel}>Battery Condition:</Text>
-            <Text style={[styles.specValue, { color: vehicle.has_battery ? '#059669' : '#DC2626' }]}>
+            <Text style={[styles.specValue, { color: vehicle.has_battery ? '#05944F' : '#E11900' }]}>
               {vehicle.has_battery ? '✓ Installed & Working' : '✗ No Battery'}
             </Text>
           </View>
           <View style={styles.specRow}>
             <Text style={styles.specLabel}>Insurance Policy:</Text>
-            <Text style={[styles.specValue, { color: vehicle.has_insurance ? '#059669' : '#DC2626' }]}>
+            <Text style={[styles.specValue, { color: vehicle.has_insurance ? '#05944F' : '#E11900' }]}>
               {vehicle.has_insurance ? '✓ Active Coverage' : '✗ Expired / None'}
             </Text>
           </View>
           <View style={styles.specRow}>
             <Text style={styles.specLabel}>Fitness Certificate (FC):</Text>
-            <Text style={[styles.specValue, { color: vehicle.has_fc ? '#059669' : '#DC2626' }]}>
+            <Text style={[styles.specValue, { color: vehicle.has_fc ? '#05944F' : '#E11900' }]}>
               {vehicle.has_fc ? '✓ Valid FC' : '✗ Not Valid'}
             </Text>
           </View>
           <View style={styles.specRow}>
             <Text style={styles.specLabel}>RC Book (Registration):</Text>
-            <Text style={[styles.specValue, { color: vehicle.has_rc ? '#059669' : '#DC2626' }]}>
+            <Text style={[styles.specValue, { color: vehicle.has_rc ? '#05944F' : '#E11900' }]}>
               {vehicle.has_rc ? '✓ Original RC Available' : '✗ No RC Book'}
             </Text>
           </View>
 
           {/* RC Document Photo Preview if attached */}
           {Boolean(vehicle.has_rc && vehicle.rc_image_base64) && (
-            <View style={{ marginTop: 12, paddingTop: 10, borderTopWidth: 1, borderTopColor: '#F1F5F9' }}>
-              <Text style={{ fontSize: 10, fontWeight: '800', color: '#64748B', marginBottom: 6 }}>
+            <View style={{ marginTop: 12, paddingTop: 10, borderTopWidth: 1, borderTopColor: '#EEEEEE' }}>
+              <Text style={{ fontSize: 10, fontWeight: '800', color: '#545454', marginBottom: 6 }}>
                 RC BOOK DOCUMENT PHOTO
               </Text>
               <Image
                 source={{ uri: vehicle.rc_image_base64! }}
-                style={{ width: '100%', height: 160, borderRadius: 8, backgroundColor: '#E2E8F0' }}
+                style={{ width: '100%', height: 160, borderRadius: 10, backgroundColor: '#F3F3F3' }}
                 resizeMode="contain"
               />
             </View>

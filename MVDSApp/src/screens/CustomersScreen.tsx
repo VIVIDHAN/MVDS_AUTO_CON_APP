@@ -423,15 +423,15 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     color: colors.textPrimary,
-    fontSize: 22,
-    fontWeight: '900',
-    letterSpacing: -0.4
+    fontSize: 28,
+    fontWeight: '800',
+    letterSpacing: -0.6
   },
   addBtn: {
     backgroundColor: colors.primary,
-    paddingHorizontal: 12,
+    paddingHorizontal: 14,
     paddingVertical: 8,
-    borderRadius: 8
+    borderRadius: 999
   },
   addBtnText: {
     color: colors.textInverse,
@@ -445,12 +445,10 @@ const styles = StyleSheet.create({
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.surface,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: colors.border,
-    paddingHorizontal: 8,
-    height: 44
+    backgroundColor: colors.surfaceSubtle,
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    height: 48
   },
   searchLabelBadge: {
     backgroundColor: colors.primaryMuted,

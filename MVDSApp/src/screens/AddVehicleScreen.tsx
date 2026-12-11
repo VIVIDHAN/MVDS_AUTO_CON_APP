@@ -816,49 +816,48 @@ export const AddVehicleScreen: React.FC<AddVehicleScreenProps> = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8FAFC'
+    backgroundColor: '#FFFFFF'
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 16,
-    paddingVertical: 12,
+    paddingVertical: 14,
     backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,
-    borderBottomColor: '#E2E8F0',
-    elevation: 2
+    borderBottomColor: '#EEEEEE'
   },
   backBtn: {
-    paddingVertical: 6,
-    paddingHorizontal: 10,
-    borderRadius: 8,
-    backgroundColor: '#F1F5F9'
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderRadius: 999,
+    backgroundColor: '#F3F3F3'
   },
   backBtnText: {
-    color: '#2563EB',
+    color: '#000000',
     fontSize: 13,
-    fontWeight: '800'
+    fontWeight: '700'
   },
   headerTitleWrap: {
     alignItems: 'center'
   },
   headerSub: {
-    color: '#64748B',
-    fontSize: 9.5,
-    fontWeight: '800',
-    letterSpacing: 0.8
+    color: '#6B6B6B',
+    fontSize: 10,
+    fontWeight: '700',
+    letterSpacing: 0.6
   },
   headerTitle: {
-    color: '#0F172A',
-    fontSize: 15,
-    fontWeight: '900'
+    color: '#000000',
+    fontSize: 16,
+    fontWeight: '800'
   },
   saveBtn: {
-    backgroundColor: '#2563EB',
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: 8
+    backgroundColor: '#000000',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 999
   },
   saveBtnDisabled: {
     opacity: 0.6
@@ -873,11 +872,9 @@ const styles = StyleSheet.create({
     paddingBottom: 40
   },
   photoContainer: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#F3F3F3',
     borderRadius: 14,
-    padding: 14,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
+    padding: 16,
     marginBottom: 14
   },
   photoHeaderRow: {
@@ -887,25 +884,25 @@ const styles = StyleSheet.create({
     marginBottom: 10
   },
   photoSectionLabel: {
-    color: '#0F172A',
-    fontSize: 10.5,
-    fontWeight: '900',
-    letterSpacing: 0.5
+    color: '#000000',
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 0.4
   },
   photoCountBadge: {
-    backgroundColor: '#EFF6FF',
-    color: '#2563EB',
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 6,
+    backgroundColor: '#000000',
+    color: '#FFFFFF',
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+    borderRadius: 999,
     fontSize: 10.5,
-    fontWeight: '800'
+    fontWeight: '700'
   },
   mainPreviewBox: {
     height: 180,
     borderRadius: 12,
     overflow: 'hidden',
-    backgroundColor: '#0F172A',
+    backgroundColor: '#000000',
     marginBottom: 12,
     position: 'relative'
   },
@@ -1023,22 +1020,22 @@ const styles = StyleSheet.create({
   },
   actionBtnGallery: {
     flex: 1,
-    backgroundColor: '#2563EB',
-    borderRadius: 8,
-    paddingVertical: 10,
+    backgroundColor: '#000000',
+    borderRadius: 10,
+    paddingVertical: 11,
     alignItems: 'center'
   },
   actionBtnGalleryText: {
     color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: '900'
+    fontSize: 12.5,
+    fontWeight: '700'
   },
   formCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 14,
     padding: 16,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: '#EEEEEE',
     marginBottom: 14
   },
   cardHeaderRow: {
@@ -1048,10 +1045,10 @@ const styles = StyleSheet.create({
     marginBottom: 12
   },
   cardHeader: {
-    color: '#2563EB',
-    fontSize: 11,
-    fontWeight: '900',
-    letterSpacing: 0.8,
+    color: '#000000',
+    fontSize: 13,
+    fontWeight: '800',
+    letterSpacing: 0.3,
     marginBottom: 12
   },
   sectionBadge: {
@@ -1070,42 +1067,40 @@ const styles = StyleSheet.create({
     marginBottom: 12
   },
   label: {
-    color: '#64748B',
-    fontSize: 10,
-    fontWeight: '800',
-    letterSpacing: 0.5,
-    marginBottom: 5
+    color: '#545454',
+    fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 0.3,
+    marginBottom: 6
   },
   labelWithAction: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 5
+    marginBottom: 6
   },
   actionLink: {
-    color: '#2563EB',
-    fontSize: 10.5,
-    fontWeight: '800'
+    color: '#000000',
+    fontSize: 11.5,
+    fontWeight: '700',
+    textDecorationLine: 'underline'
   },
   input: {
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F3F3F3',
     borderRadius: 10,
-    borderWidth: 1,
-    borderColor: '#CBD5E1',
-    paddingHorizontal: 12,
-    paddingVertical: 9,
-    color: '#0F172A',
-    fontSize: 13,
-    fontWeight: '700'
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    color: '#000000',
+    fontSize: 14,
+    fontWeight: '600'
   },
   priceInput: {
-    color: '#0F172A',
-    fontWeight: '800'
+    color: '#000000',
+    fontWeight: '700'
   },
   codeHighlight: {
-    borderColor: '#6EE7B7',
-    backgroundColor: '#ECFDF5',
-    color: '#047857',
+    backgroundColor: '#EAF7F0',
+    color: '#05944F',
     fontWeight: '800'
   },
   monoInput: {
@@ -1121,28 +1116,25 @@ const styles = StyleSheet.create({
   typeSelector: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 6
+    gap: 8
   },
   typeOption: {
-    backgroundColor: '#F1F5F9',
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#E2E8F0'
+    backgroundColor: '#F3F3F3',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 10
   },
   typeOptionActive: {
-    backgroundColor: '#2563EB',
-    borderColor: '#2563EB'
+    backgroundColor: '#000000'
   },
   typeOptionText: {
-    color: '#475569',
-    fontSize: 10.5,
-    fontWeight: '700'
+    color: '#545454',
+    fontSize: 11.5,
+    fontWeight: '600'
   },
   typeOptionTextActive: {
     color: '#FFFFFF',
-    fontWeight: '900'
+    fontWeight: '700'
   },
   commissionBox: {
     backgroundColor: '#FFFBEB',
@@ -1307,46 +1299,38 @@ const styles = StyleSheet.create({
   },
   statusOption: {
     flex: 1,
-    backgroundColor: '#F1F5F9',
-    paddingVertical: 8,
-    borderRadius: 8,
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#CBD5E1'
+    backgroundColor: '#F3F3F3',
+    paddingVertical: 10,
+    borderRadius: 10,
+    alignItems: 'center'
   },
   statusOptionActive: {
-    backgroundColor: '#EFF6FF',
-    borderColor: '#2563EB'
+    backgroundColor: '#000000'
   },
   statusOptionText: {
-    color: '#64748B',
-    fontSize: 11,
-    fontWeight: '800'
+    color: '#545454',
+    fontSize: 12,
+    fontWeight: '700'
   },
   statusOptionTextActive: {
-    color: '#2563EB',
-    fontWeight: '900'
+    color: '#FFFFFF',
+    fontWeight: '800'
   },
   textArea: {
-    height: 60,
+    height: 64,
     textAlignVertical: 'top'
   },
   bigSaveBtn: {
-    backgroundColor: '#2563EB',
+    backgroundColor: '#000000',
     borderRadius: 12,
-    paddingVertical: 14,
+    paddingVertical: 16,
     alignItems: 'center',
-    shadowColor: '#2563EB',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 3,
-    marginTop: 6
+    marginTop: 8
   },
   bigSaveBtnText: {
     color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '900',
-    letterSpacing: 0.3
+    fontSize: 15,
+    fontWeight: '700',
+    letterSpacing: 0.2
   }
 });
