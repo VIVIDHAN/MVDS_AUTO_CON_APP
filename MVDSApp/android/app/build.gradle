@@ -82,8 +82,8 @@ android {
         applicationId "com.mvdsapp"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 3
-        versionName "1.1.0"
+        versionCode project.hasProperty('VERSION_CODE') ? project.property('VERSION_CODE').toInteger() : 3
+        versionName project.hasProperty('VERSION_NAME') ? project.property('VERSION_NAME').toString() : "1.1.0"
     }
     signingConfigs {
         debug {

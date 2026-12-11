@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-and-deploy:
+  test-build-deploy:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -26,21 +26,31 @@ jobs:
           cache: 'npm'
           cache-dependency-path: MVDSApp/package-lock.json
 
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript Check (Gate 1)
+        run: npx tsc --noEmit
+
+      - name: Run Jest Test Suite (Gate 2)
+        run: npm test -- --watchAll=false
+
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install dependencies
-        run: npm ci
-
       - name: Decode Release Keystore
         run: echo "${{ secrets.MVDS_KEYSTORE_BASE64 }}" | base64 --decode > android/app/mvds-release.keystore
 
-      - name: Build signed Release AAB
+      - name: Build signed Release AAB (Auto versionCode)
         working-directory: MVDSApp/android
-        run: ./gradlew bundleRelease
+        run: |
+          NEXT_CODE=$((3 + ${{ github.run_number }}))
+          NEXT_NAME="1.1.${{ github.run_number }}"
+          echo "Building versionCode=$NEXT_CODE versionName=$NEXT_NAME"
+          ./gradlew bundleRelease -PVERSION_CODE=$NEXT_CODE -PVERSION_NAME=$NEXT_NAME
 
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
