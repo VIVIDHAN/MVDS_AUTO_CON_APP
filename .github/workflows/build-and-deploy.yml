@@ -35,6 +35,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Decode Release Keystore
+        run: echo "${{ secrets.MVDS_KEYSTORE_BASE64 }}" | base64 --decode > android/app/mvds-release.keystore
+
       - name: Build signed Release AAB
         working-directory: MVDSApp/android
         run: ./gradlew bundleRelease
